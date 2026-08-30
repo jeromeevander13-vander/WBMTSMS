@@ -21,6 +21,17 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
+        'role',
+        'salon_name',
+        'salon_address',
+        'salon_phone',
+        'valid_id_path',
+        'business_permit_path',
+        'status',
+        'rejection_reason',
+        'owner_id',
+        'position',
         'password',
     ];
 
@@ -45,5 +56,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function owner()
+    {
+        return $this->belongsTo(self::class, 'owner_id');
+    }
+
+    public function staffMembers()
+    {
+        return $this->hasMany(self::class, 'owner_id');
     }
 }
