@@ -345,6 +345,93 @@
             </div>
         </section>
 
+        <!-- Interactive Owner vs Client Workflow Switcher -->
+        <section class="border-t py-20 sm:py-24" style="border-color: var(--salon-line); background: var(--salon-surface)">
+            <div
+                x-data="{ role: 'owner', shown: false }"
+                x-intersect.once="shown = true"
+                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                class="mx-auto max-w-7xl px-5 transition-all duration-700 ease-out sm:px-8 lg:px-10"
+            >
+                <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[.22em]" style="color: var(--salon-coral-hover)">Two experiences, one platform</p>
+                        <h2 class="salon-serif mt-2 text-4xl sm:text-5xl" style="color: var(--salon-forest)">How Salonify fits your day</h2>
+                    </div>
+
+                    <div class="inline-flex rounded-full border p-1.5" style="border-color: var(--salon-line); background: var(--salon-ivory)">
+                        <button
+                            type="button"
+                            @click="role = 'owner'"
+                            :class="role === 'owner' ? 'bg-[#0d211a] text-white shadow-sm' : 'text-[#5f6662] hover:text-[#0d211a]'"
+                            class="rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-200"
+                        >
+                            For Salon Owners
+                        </button>
+                        <button
+                            type="button"
+                            @click="role = 'client'"
+                            :class="role === 'client' ? 'bg-[#0d211a] text-white shadow-sm' : 'text-[#5f6662] hover:text-[#0d211a]'"
+                            class="rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-200"
+                        >
+                            For Clients
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Owner Steps -->
+                <div
+                    x-show="role === 'owner'"
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 translate-y-3"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    class="mt-10 grid gap-5 md:grid-cols-3"
+                >
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 01</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Register your salon</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Create your owner account, submit your salon profile, and get approved to launch your workspace.</p>
+                    </div>
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 02</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Set branches &amp; staff</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Add your services, pricing, branches, and staff accounts so every stylist has their own schedule.</p>
+                    </div>
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 03</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Manage queue &amp; sales</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Accept online bookings, run the live walk-in queue, and track POS revenue and client loyalty.</p>
+                    </div>
+                </div>
+
+                <!-- Client Steps -->
+                <div
+                    x-show="role === 'client'"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 translate-y-3"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    class="mt-10 grid gap-5 md:grid-cols-3"
+                >
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 01</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Browse approved salons</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Explore verified salons near you, compare services, and pick the branch that fits your day.</p>
+                    </div>
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 02</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Choose service &amp; time</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Select your treatment, preferred stylist, and an open time slot with transparent pricing.</p>
+                    </div>
+                    <div class="salon-card rounded-3xl p-7">
+                        <span class="text-xs font-bold uppercase tracking-[.18em]" style="color: var(--salon-coral-hover)">Step 03</span>
+                        <h3 class="mt-3 text-xl font-semibold" style="color: var(--salon-forest)">Walk in stress-free</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Track your appointment status from your client dashboard and earn loyalty rewards on every visit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="salon-directory">
             <div class="mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:px-10">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
