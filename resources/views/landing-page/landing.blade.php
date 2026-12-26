@@ -80,8 +80,17 @@
         .salon-directory-copy { color: rgba(250,247,242,.74); }
         .salon-directory-link { color: var(--salon-peach); transition: color .18s ease; }
         .salon-directory-link:hover { color: #ffd7cc; }
-        .salon-card { border: 1px solid var(--salon-line); background: var(--salon-surface); color: var(--salon-ink); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-        .salon-card:hover { transform: translateY(-4px); border-color: rgba(232, 141, 114, .55); box-shadow: 0 20px 40px -15px rgba(13, 33, 26, .14); }
+        .salon-card {
+            border: 1px solid var(--salon-line);
+            background: var(--salon-surface);
+            color: var(--salon-ink);
+            transition: transform .32s cubic-bezier(.16, 1, .3, 1), box-shadow .32s cubic-bezier(.16, 1, .3, 1), border-color .25s ease, opacity .45s cubic-bezier(.16, 1, .3, 1);
+        }
+        .salon-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(232, 141, 114, .65);
+            box-shadow: 0 24px 44px -16px rgba(13, 33, 26, .16), 0 0 0 1px rgba(232, 141, 114, .15);
+        }
         .salon-home a:focus-visible,
         .salon-home button:focus-visible { outline: 3px solid var(--salon-coral); outline-offset: 3px; }
 
@@ -210,9 +219,10 @@
             <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
                 <div
                     x-data="{ shown: false }"
-                    x-intersect.once="shown = true"
-                    :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                    class="flex flex-col gap-4 transition-all duration-700 ease-out sm:flex-row sm:items-end sm:justify-between"
+                    x-intersect:enter="shown = true"
+                    x-intersect:leave="shown = false"
+                    :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.98]'"
+                    class="flex flex-col gap-4 transition-all duration-500 ease-out sm:flex-row sm:items-end sm:justify-between"
                 >
                     <div class="max-w-2xl">
                         <p class="text-[11px] font-semibold uppercase tracking-[.22em]" style="color: var(--salon-coral-hover)">Built for modern salons</p>
@@ -227,9 +237,10 @@
                     <!-- Feature 1 -->
                     <article
                         x-data="{ shown: false }"
-                        x-intersect.once="shown = true"
-                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                        class="salon-card group rounded-3xl p-7 transition-all duration-700 ease-out sm:col-span-2 lg:col-span-3"
+                        x-intersect:enter="shown = true"
+                        x-intersect:leave="shown = false"
+                        :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                        class="salon-card group rounded-3xl p-7 transition-all duration-500 ease-out sm:col-span-2 lg:col-span-3"
                     >
                         <div class="flex items-center justify-between">
                             <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">01</span>
@@ -246,9 +257,10 @@
                     <!-- Feature 2 -->
                     <article
                         x-data="{ shown: false }"
-                        x-intersect.once="shown = true"
-                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                        class="salon-card group rounded-3xl p-7 transition-all delay-100 duration-700 ease-out sm:col-span-2 lg:col-span-3"
+                        x-intersect:enter="shown = true"
+                        x-intersect:leave="shown = false"
+                        :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-100 duration-500 ease-out sm:col-span-2 lg:col-span-3"
                     >
                         <div class="flex items-center justify-between">
                             <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold" style="background: #e9f3ee; color: var(--salon-forest)">02</span>
@@ -265,9 +277,10 @@
                     <!-- Feature 3 -->
                     <article
                         x-data="{ shown: false }"
-                        x-intersect.once="shown = true"
-                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                        class="salon-card group rounded-3xl p-7 transition-all delay-150 duration-700 ease-out lg:col-span-2"
+                        x-intersect:enter="shown = true"
+                        x-intersect:leave="shown = false"
+                        :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-150 duration-500 ease-out lg:col-span-2"
                     >
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">03</span>
                         <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">POS &amp; Daily Sales</h3>
@@ -277,9 +290,10 @@
                     <!-- Feature 4 -->
                     <article
                         x-data="{ shown: false }"
-                        x-intersect.once="shown = true"
-                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                        class="salon-card group rounded-3xl p-7 transition-all delay-200 duration-700 ease-out lg:col-span-2"
+                        x-intersect:enter="shown = true"
+                        x-intersect:leave="shown = false"
+                        :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-200 duration-500 ease-out lg:col-span-2"
                     >
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #e9f3ee; color: var(--salon-forest)">04</span>
                         <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">Client CRM &amp; Loyalty</h3>
@@ -289,9 +303,10 @@
                     <!-- Feature 5 -->
                     <article
                         x-data="{ shown: false }"
-                        x-intersect.once="shown = true"
-                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                        class="salon-card group rounded-3xl p-7 transition-all delay-300 duration-700 ease-out sm:col-span-2 lg:col-span-2"
+                        x-intersect:enter="shown = true"
+                        x-intersect:leave="shown = false"
+                        :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-300 duration-500 ease-out sm:col-span-2 lg:col-span-2"
                     >
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">05</span>
                         <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">Multi-Branch Control</h3>
@@ -305,9 +320,10 @@
         <section class="border-t py-20 sm:py-24" style="border-color: var(--salon-line); background: var(--salon-surface)">
             <div
                 x-data="{ role: 'owner', shown: false }"
-                x-intersect.once="shown = true"
-                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                class="mx-auto max-w-7xl px-5 transition-all duration-700 ease-out sm:px-8 lg:px-10"
+                x-intersect:enter="shown = true"
+                x-intersect:leave="shown = false"
+                :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.98]'"
+                class="mx-auto max-w-7xl px-5 transition-all duration-500 ease-out sm:px-8 lg:px-10"
             >
                 <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                     <div>
@@ -411,9 +427,10 @@
                         <a
                             href="{{ route('client.booking', $salon) }}"
                             x-data="{ shown: false }"
-                            x-intersect.once="shown = true"
-                            :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                            class="salon-card group rounded-3xl p-6 transition-all duration-700 ease-out sm:p-7 {{ $delayClass }}"
+                            x-intersect:enter="shown = true"
+                            x-intersect:leave="shown = false"
+                            :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.97]'"
+                            class="salon-card group rounded-3xl p-6 transition-all duration-500 ease-out sm:p-7 {{ $delayClass }}"
                         >
                             <div class="flex items-start justify-between gap-4">
                                 <div>
@@ -446,9 +463,10 @@
         <section class="py-16 sm:py-20" style="background: var(--salon-ivory)">
             <div
                 x-data="{ shown: false }"
-                x-intersect.once="shown = true"
-                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
-                class="mx-auto max-w-7xl px-5 transition-all duration-700 ease-out sm:px-8 lg:px-10"
+                x-intersect:enter="shown = true"
+                x-intersect:leave="shown = false"
+                :class="shown ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.98]'"
+                class="mx-auto max-w-7xl px-5 transition-all duration-500 ease-out sm:px-8 lg:px-10"
             >
                 <div class="relative overflow-hidden rounded-3xl p-8 text-white shadow-2xl sm:p-12 lg:flex lg:items-center lg:justify-between lg:p-14" style="background: linear-gradient(135deg, var(--salon-forest) 0%, var(--salon-forest-soft) 100%)">
                     <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl" style="background: var(--salon-coral)" aria-hidden="true"></div>
