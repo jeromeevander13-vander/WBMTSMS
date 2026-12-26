@@ -139,6 +139,8 @@
     </style>
 
     <main class="salon-home">
+        <x-salon-nav active="home" />
+
         <section class="salon-hero">
             <img
                 class="salon-hero-photo"
@@ -147,8 +149,6 @@
                 fetchpriority="high"
             >
             <div class="salon-hero-shade" aria-hidden="true"></div>
-
-            <x-salon-nav active="home" />
 
             <div class="relative z-10 mx-auto flex min-h-[580px] max-w-7xl items-center px-5 pb-20 pt-24 sm:px-8 lg:min-h-[630px] lg:px-10">
                 <div class="max-w-xl">

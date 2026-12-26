@@ -5,7 +5,7 @@
 
     .salon-site-header {
         position: fixed;
-        z-index: 100;
+        z-index: 9999;
         inset: 0 0 auto;
         border-bottom: 1px solid rgba(255, 255, 255, .08);
         background: rgba(13, 33, 26, .45);
