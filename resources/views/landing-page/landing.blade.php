@@ -3,14 +3,17 @@
         @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap');
 
         :root {
-            --salon-peach: #ffb7a5;
-            --salon-coral: #f5a18e;
-            --salon-forest: #091a14;
-            --salon-ivory: #fff8f3;
+            --salon-peach: #ffc0af;
+            --salon-coral: #e88d72;
+            --salon-coral-hover: #d9785c;
+            --salon-forest: #0d211a;
+            --salon-forest-soft: #163329;
+            --salon-ivory: #faf7f2;
+            --salon-surface: #ffffff;
             --salon-plum: #704653;
-            --salon-ink: #332b2b;
-            --salon-muted: #766b68;
-            --salon-line: #eadfd9;
+            --salon-ink: #1f2421;
+            --salon-muted: #5f6662;
+            --salon-line: #eae2da;
         }
 
         .salon-home {
@@ -59,14 +62,14 @@
                 linear-gradient(0deg, rgba(9, 26, 20, .36), transparent 35%);
         }
 
-        .salon-cta { background: var(--salon-coral); color: #281b18; transition: background .18s ease, transform .18s ease; }
-        .salon-cta:hover { background: #ffc0af; transform: translateY(-1px); }
-        .salon-outline { border: 1px solid rgba(255,255,255,.43); color: white; transition: background .18s ease; }
-        .salon-outline:hover { background: rgba(255,255,255,.1); }
+        .salon-cta { background: var(--salon-coral); color: #1b1311; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+        .salon-cta:hover { background: var(--salon-peach); transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(232, 141, 114, .45); }
+        .salon-outline { border: 1px solid rgba(255,255,255,.35); color: white; transition: background .2s ease, border-color .2s ease; }
+        .salon-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
         .salon-directory {
             position: relative;
-            background: #19372b;
-            color: #fff8f3;
+            background: var(--salon-forest-soft);
+            color: var(--salon-ivory);
         }
         .salon-directory::before {
             position: absolute;
@@ -74,17 +77,23 @@
             bottom: 100%;
             left: 0;
             height: 56px;
-            background: #19372b;
+            background: var(--salon-forest-soft);
             clip-path: polygon(0 100%, 100% 0, 100% 100%);
             content: '';
         }
-        .salon-directory-copy { color: rgba(255,248,243,.72); }
-        .salon-directory-link { color: #ffb7a5; transition: color .18s ease; }
-        .salon-directory-link:hover { color: #ffd1c5; }
-        .salon-card { border: 1px solid var(--salon-line); background: #fffdfa; color: var(--salon-ink); transition: transform .2s ease, box-shadow .2s ease; }
-        .salon-card:hover { transform: translateY(-3px); box-shadow: 0 16px 35px rgba(67,45,43,.08); }
+        .salon-directory-copy { color: rgba(250,247,242,.74); }
+        .salon-directory-link { color: var(--salon-peach); transition: color .18s ease; }
+        .salon-directory-link:hover { color: #ffd7cc; }
+        .salon-card { border: 1px solid var(--salon-line); background: var(--salon-surface); color: var(--salon-ink); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .salon-card:hover { transform: translateY(-4px); border-color: rgba(232, 141, 114, .55); box-shadow: 0 20px 40px -15px rgba(13, 33, 26, .14); }
         .salon-home a:focus-visible,
         .salon-home button:focus-visible { outline: 3px solid var(--salon-coral); outline-offset: 3px; }
+
+        @keyframes salonFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .salon-float { animation: salonFloat 6s ease-in-out infinite; }
 
         @media (max-width: 640px) {
             .salon-hero { aspect-ratio: auto; min-height: 690px; }
@@ -99,6 +108,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .salon-cta, .salon-outline, .salon-directory-link, .salon-card { transition: none; }
+            .salon-float { animation: none; }
         }
     </style>
 
