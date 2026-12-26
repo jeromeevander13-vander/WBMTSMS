@@ -15,6 +15,7 @@ class Appointment extends Model
         'client_id',
         'service_id',
         'service_name',
+        'staff_id',
         'appointment_date',
         'appointment_time',
         'status',
@@ -40,5 +41,10 @@ class Appointment extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function staff(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'staff_id');
     }
 }

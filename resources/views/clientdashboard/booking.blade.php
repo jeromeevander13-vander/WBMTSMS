@@ -19,7 +19,10 @@
         <section class="relative overflow-hidden rounded-2xl border border-pink-500/20 bg-gradient-to-br from-pink-950 via-gray-900 to-gray-900 p-7 sm:p-10">
             <div class="absolute -right-16 -top-20 h-56 w-56 rounded-full border-[32px] border-pink-500/10"></div>
             <p class="text-xs uppercase tracking-[0.25em] text-pink-300">Salon booking studio</p>
-            <h1 class="mt-3 max-w-2xl text-3xl sm:text-5xl font-bold text-white">{{ $salon->salon_name }}</h1>
+            <h1 class="mt-3 max-w-2xl text-3xl sm:text-5xl font-bold text-white">{{ $branch?->branch_name ?? $salon->salon_name }}</h1>
+            @if ($branch)
+                <p class="mt-2 text-sm font-medium text-indigo-300">{{ $salon->salon_name }}</p>
+            @endif
             <p class="mt-4 max-w-xl text-gray-300">Personalized beauty services, thoughtful details, and a time reserved just for you.</p>
             <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-300">
                 <span>{{ $salon->salon_address ?: 'Location available on request' }}</span>
@@ -65,12 +68,24 @@
                 @endif
                 <form method="POST" action="{{ route('client.booking.store', $salon) }}" class="mt-5 space-y-4">
                     @csrf
+                    @if ($branch)
+                        <input type="hidden" name="branch_id" value="{{ $branch->id }}">
+                    @endif
                     <div>
                         <label for="service" class="block text-xs font-semibold text-gray-300 mb-1.5">Service</label>
                         <select id="service" name="service_id" required class="w-full px-3 py-3 bg-gray-950 border border-white/10 rounded-lg text-sm text-white">
                             <option value="">Choose a service</option>
                             @foreach ($services as $service)
                                 <option value="{{ $service->id }}">{{ $service->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label for="stylist" class="block text-xs font-semibold text-gray-300 mb-1.5">Preferred stylist</label>
+                        <select id="stylist" name="staff_id" class="w-full px-3 py-3 bg-gray-950 border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-pink-500">
+                            <option value="">Any available stylist</option>
+                            @foreach ($stylists as $stylist)
+                                <option value="{{ $stylist->id }}">{{ $stylist->name }} {{ $stylist->position ? '('.$stylist->position.')' : '' }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -90,6 +105,7 @@
                     </div>
                     <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-500 text-white font-semibold rounded-lg">Request booking</button>
                     @error('service_id') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
+                    @error('staff_id') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
                     @error('appointment_date') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
                     @error('appointment_time') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
                 </form>

@@ -12,6 +12,7 @@ class Service extends Model
 
     protected $fillable = [
         'owner_id',
+        'branch_id',
         'name',
         'category',
         'price',
@@ -31,5 +32,10 @@ class Service extends Model
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class);
     }
 }

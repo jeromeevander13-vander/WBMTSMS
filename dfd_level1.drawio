@@ -1,0 +1,339 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="WBMTSMS_Level_1_DFD_16_Processes" name="WBMTSMS Level 1 DFD (16 Processes Final)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- DATA STORE IN THE CENTER / RIGHT -->
+        <mxCell id="DS1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.dataStoreID;align=center;spacingLeft=10;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Web Based And Multi Tenant Salon Management System" vertex="1">
+          <mxGeometry height="1480" width="280" x="880" y="40" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 1.0 (WITH FILE PREVIEW / VERIFICATION) -->
+        <mxCell id="E1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Prospective Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="P1_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="1.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="P1_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Register &amp; Submit Documents" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="F1_EE" edge="1" parent="1" source="E1" target="P1_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Salon Info, Permits &amp; Valid IDs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F1_DS" edge="1" parent="1" source="P1_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Save Pending Application &amp; Permits/IDs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F1_DS_READ" edge="1" parent="1" source="DS1" target="P1_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Fetch Uploaded Permits &amp; Application Details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 2.0 -->
+        <mxCell id="E2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Super Admin" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="P2_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="P2_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="2.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="137" as="geometry" />
+        </mxCell>
+        <mxCell id="P2_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Process Application &amp; Review" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="F2_EE" edge="1" parent="1" source="E2" target="P2_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Approve / Reject Decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F2_DS" edge="1" parent="1" source="P2_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Update Tenant Application Status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 3.0 -->
+        <mxCell id="E3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="P3_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="P3_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="3.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="P3_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Manage Service Menus" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="F3_EE" edge="1" parent="1" source="E3" target="P3_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Submit Service Menu Data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F3_DS" edge="1" parent="1" source="P3_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Store Service Menu Records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 4.0 -->
+        <mxCell id="E4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="P4_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="P4_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="4.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="317" as="geometry" />
+        </mxCell>
+        <mxCell id="P4_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Manage Staff" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="F4_EE" edge="1" parent="1" source="E4" target="P4_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Submit Staff Info &amp; Role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F4_DS" edge="1" parent="1" source="P4_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Store Staff Account Data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 5.0 -->
+        <mxCell id="E5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="P5_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="P5_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="5.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="P5_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Manage Branches" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="F5_EE" edge="1" parent="1" source="E5" target="P5_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Submit Branch Info &amp; Details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F5_DS" edge="1" parent="1" source="P5_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Save Pending Branch Request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 6.0 -->
+        <mxCell id="E6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Super Admin" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="P6_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="P6_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="6.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="497" as="geometry" />
+        </mxCell>
+        <mxCell id="P6_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Review &amp; Approve Branch Request" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="F6_EE" edge="1" parent="1" source="E6" target="P6_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Approve / Reject Branch Decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F6_DS" edge="1" parent="1" source="P6_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Update Branch Approval Status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 7.0 -->
+        <mxCell id="E7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Client / User" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="P7_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="P7_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="7.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="587" as="geometry" />
+        </mxCell>
+        <mxCell id="P7_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Add User Credentials" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="F7_EE" edge="1" parent="1" source="E7" target="P7_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Input User Credentials">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F7_DS" edge="1" parent="1" source="P7_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Stored User Credentials">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 8.0 -->
+        <mxCell id="E8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Client / User" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="P8_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="P8_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="8.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="677" as="geometry" />
+        </mxCell>
+        <mxCell id="P8_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Authenticate &amp; Grant Profile Access" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="F8_DS" edge="1" parent="1" source="DS1" target="P8_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Fetch Credentials &amp; Account Status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F8_EE" edge="1" parent="1" source="P8_BOX" target="E8" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="User Profile Access Granted">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 9.0 -->
+        <mxCell id="E9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Client" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="P9_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="P9_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="9.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="767" as="geometry" />
+        </mxCell>
+        <mxCell id="P9_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Submit Online Appointment Request" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="F9_EE" edge="1" parent="1" source="E9" target="P9_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Input Booking Options &amp; Date">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F9_DS" edge="1" parent="1" source="P9_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Stored Appointment Record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 10.0 -->
+        <mxCell id="E10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Staff" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="P10_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="P10_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="10.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="857" as="geometry" />
+        </mxCell>
+        <mxCell id="P10_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Review &amp; Confirm / Reject Booking" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="878" as="geometry" />
+        </mxCell>
+        <mxCell id="F10_EE" edge="1" parent="1" source="E10" target="P10_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Staff Confirmation / Rejection Decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F10_DS" edge="1" parent="1" source="P10_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Update Booking Status Record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 11.0 -->
+        <mxCell id="E11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Client" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="P11_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="P11_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="11.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="947" as="geometry" />
+        </mxCell>
+        <mxCell id="P11_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Notify Client of Booking Status" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="968" as="geometry" />
+        </mxCell>
+        <mxCell id="F11_DS" edge="1" parent="1" source="DS1" target="P11_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Fetch Booking Confirmation Status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F11_EE" edge="1" parent="1" source="P11_BOX" target="E11" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Send Confirmation or Rejection to Client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 12.0 -->
+        <mxCell id="E12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner / Staff" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="P12_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="1035" as="geometry" />
+        </mxCell>
+        <mxCell id="P12_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="12.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="1037" as="geometry" />
+        </mxCell>
+        <mxCell id="P12_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Manage Walk-in Queue &amp;&#xa;Chair Assignments" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="1058" as="geometry" />
+        </mxCell>
+        <mxCell id="F12_EE" edge="1" parent="1" source="E12" target="P12_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Check-in Walk-in / Chair Change">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F12_DS" edge="1" parent="1" source="P12_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Stored Active Queue &amp; Assignment Data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 13.0 -->
+        <mxCell id="E13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner / Staff" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="P13_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="1125" as="geometry" />
+        </mxCell>
+        <mxCell id="P13_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="13.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="1127" as="geometry" />
+        </mxCell>
+        <mxCell id="P13_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Add / Update Services for Visit" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="1148" as="geometry" />
+        </mxCell>
+        <mxCell id="F13_EE" edge="1" parent="1" source="E13" target="P13_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Additional Service Request from Client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F13_DS" edge="1" parent="1" source="P13_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Updated Service List &amp; Visit Record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 14.0 -->
+        <mxCell id="E14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner / Staff" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="P14_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="1215" as="geometry" />
+        </mxCell>
+        <mxCell id="P14_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="14.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="1217" as="geometry" />
+        </mxCell>
+        <mxCell id="P14_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Process POS Checkout &amp;&#xa;Cash Billing" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="1238" as="geometry" />
+        </mxCell>
+        <mxCell id="F14_EE" edge="1" parent="1" source="E14" target="P14_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Submit POS Cash Payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F14_DS" edge="1" parent="1" source="P14_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Stored Sales Transaction Record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 15.0 -->
+        <mxCell id="E15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Staff / Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="P15_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="1305" as="geometry" />
+        </mxCell>
+        <mxCell id="P15_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="15.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="1307" as="geometry" />
+        </mxCell>
+        <mxCell id="P15_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Manage CRM &amp; Loyalty Rewards" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="1328" as="geometry" />
+        </mxCell>
+        <mxCell id="F15_EE" edge="1" parent="1" source="E15" target="P15_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Issue Stamp / Add Visit Count">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F15_DS" edge="1" parent="1" source="P15_BOX" target="DS1" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Stored Points &amp; Stamp Rewards History">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS 16.0 -->
+        <mxCell id="E16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="Salon Owner" vertex="1">
+          <mxGeometry height="50" width="160" x="40" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="P16_BOX" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;arcSize=15;" value="" vertex="1">
+          <mxGeometry height="60" width="190" x="410" y="1395" as="geometry" />
+        </mxCell>
+        <mxCell id="P16_NUM" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="16.0" vertex="1">
+          <mxGeometry height="18" width="190" x="410" y="1397" as="geometry" />
+        </mxCell>
+        <mxCell id="P16_TXT" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;" value="Generate Reports &amp; Analytics" vertex="1">
+          <mxGeometry height="32" width="190" x="410" y="1418" as="geometry" />
+        </mxCell>
+        <mxCell id="F16_EE_IN" edge="1" parent="1" source="E16" target="P16_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Fetch Sales, App &amp; Staff Records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F16_DS" edge="1" parent="1" source="DS1" target="P16_BOX" style="edgeStyle=straight;html=1;fontStyle=0;fontSize=10;strokeColor=#000000;strokeWidth=1.5;" value="Fetch Sales &amp; Operational Data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

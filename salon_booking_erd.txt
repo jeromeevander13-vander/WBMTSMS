@@ -1,0 +1,103 @@
+ZSALON BOOKING SYSTEM - ERD (TEXT VERSION)
+
+TABLE 1: CLIENTS
+----------------
+PK  id
+    name
+    phone
+    email (unique)
+    email_verified_at (nullable)
+    password
+    remember_token (nullable)
+    created_at
+    updated_at
+
+TABLE 2: SALON_OWNERS
+---------------------
+PK  id
+    name
+    phone
+    email (unique)
+    email_verified_at (nullable)
+    password
+    remember_token (nullable)
+    valid_id_path
+    business_permit_path
+    status('pending', 'approved', 'rejected')
+    rejection_reason
+    timestamps
+    created_at
+    updated_at
+
+TABLE 3: SUPERADMINS
+--------------------
+PK  id
+    name
+    phone
+    email (unique)
+    email_verified_at (nullable)
+    password
+    remember_token (nullable)
+    created_at
+    updated_at
+
+TABLE 4: SALONS
+---------------
+PK  id
+FK  owner_id -> SALON_OWNERS.id
+    name
+    address
+    phone
+    created_at
+    updated_at
+
+TABLE 5: SERVICES
+-----------------
+PK  id
+FK  salon_id -> SALONS.id
+    name
+    price
+    duration
+    description
+    category
+    image_path
+    timestamps
+    created_at
+    updated_at
+
+TABLE 6: APPOINTMENTS
+---------------------
+PK  id
+FK  client_id -> CLIENTS.id
+FK  salon_id -> SALONS.id
+FK  service_id -> SERVICES.id
+client_name
+client_phone
+type(walkin,online)
+appointment_date
+appointment_time
+status(pending,confirmed,rejected,completed)
+total_amount
+cash_received
+timestamps
+created_at
+updated_at
+
+RELATIONSHIPS
+-------------
+SALON_OWNERS 1 -------- many SALONS
+SALONS       1 -------- many SERVICES
+CLIENTS      1 -------- many APPOINTMENTS
+SALONS       1 -------- many APPOINTMENTS
+SERVICES     1 -------- many APPOINTMENTS
+
+DATABASE IMPLEMENTATION NOTE
+----------------------------
+The current application stores client, salon-owner, and superadmin accounts
+in one "users" table, distinguished by the "role" column. The separate
+CLIENTS, SALON_OWNERS, and SUPERADMINS tables above represent the requested
+conceptual ERD, not the current physical database schema.
+
+The current application also stores salon-owner verification details in an
+"owner_applications" table. That table is not shown because this ERD is
+limited to six tables.

@@ -1,170 +1,178 @@
-<x-admin-layout>
-    <div x-data="{ 
-        showModal: false,
-        staffList: [],
-        newStaff: { name: '', role: '', shift: '09:00 AM - 05:00 PM', commission: '50', earnings: '0.00', status: 'On Duty' },
-        getInitials(name) {
-            if (!name) return 'ST';
-            const parts = name.trim().split(' ');
-            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-            return name.substring(0, 2).toUpperCase();
-        },
-        addStaff() {
-            if (!this.newStaff.name.trim() || !this.newStaff.role.trim()) return;
-            this.staffList.push({
-                id: Date.now(),
-                name: this.newStaff.name,
-                role: this.newStaff.role,
-                shift: this.newStaff.shift || '09:00 AM - 05:00 PM',
-                commission: this.newStaff.commission || '50',
-                earnings: parseFloat(this.newStaff.earnings || 0).toFixed(2),
-                status: this.newStaff.status || 'On Duty',
-                initials: this.getInitials(this.newStaff.name)
-            });
-            this.newStaff = { name: '', role: '', shift: '09:00 AM - 05:00 PM', commission: '50', earnings: '0.00', status: 'On Duty' };
-            this.showModal = false;
-        },
-        deleteStaff(id) {
-            this.staffList = this.staffList.filter(s => s.id !== id);
-        }
-    }" class="space-y-6">
-
-        <!-- Top Header Bar -->
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+<x-tenant-layout title="Staff Profiles">
+    <div class="space-y-8" x-data="{ addModal: false }">
+        <!-- Header -->
+        <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <h2 class="text-2xl font-semibold tracking-tight text-white mb-1">Staff management</h2>
-                <p class="text-sm text-slate-400">Manage your team, shifts, and commission details.</p>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Team Management</span>
+                    <span class="text-slate-600">&bull;</span>
+                    <span class="text-xs text-slate-400">{{ $staffMembers->count() }} {{ Str::plural('Staff Profile', $staffMembers->count()) }}</span>
+                </div>
+                <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Salon Staff Profiles</h2>
+                <p class="mt-1 text-sm text-slate-400">Manage your salon staff profiles, contact information, positions, and photos.</p>
             </div>
-            <button @click="showModal = true" class="px-5 py-2.5 rounded-lg bg-emerald-400/10 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-400/20">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                <span>+ Add Staff Member</span>
+            <button type="button" @click="addModal = true" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 shadow-lg shadow-emerald-500/10">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Add Staff Profile</span>
             </button>
-        </div>
+        </section>
 
-        <!-- Roster Card Container -->
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-[0.16em]">Active staff roster</h3>
-                <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-400/10 text-emerald-300 border border-emerald-400/20 font-semibold" x-text="staffList.length + ' Members'"></span>
+        @if (session('success'))
+            <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-300 flex items-center justify-between">
+                <span>{{ session('success') }}</span>
+                <span class="text-emerald-400 font-bold">&check;</span>
             </div>
+        @endif
 
-            <!-- Empty State (No Built-in Staff) -->
-            <div x-show="staffList.length === 0" class="p-12 text-center rounded-lg bg-slate-950 border border-dashed border-slate-700 space-y-4">
-                <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto text-3xl">
-                    👥
-                </div>
-                <div class="max-w-md mx-auto">
-                    <h4 class="text-lg font-bold text-white mb-1">No Staff Members Added Yet</h4>
-                    <p class="text-sm text-gray-400 mb-6">Your salon team roster is currently empty. Click the button below to manually register your stylists, assign commission rates, and track shift schedules!</p>
-                    <button @click="showModal = true" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/25 inline-flex items-center gap-2 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                        <span>+ Add Your First Staff Member</span>
-                    </button>
-                </div>
+        @if ($errors->any())
+            <div class="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300">
+                <p class="font-semibold mb-1">Please correct the following:</p>
+                <ul class="list-disc space-y-1 pl-5 text-xs text-red-200">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
+        @endif
 
-            <!-- Added Staff Roster List -->
-            <div x-show="staffList.length > 0" class="space-y-3">
-                <template x-for="staff in staffList" :key="staff.id">
-                    <div class="p-4 rounded-xl bg-gray-950 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emerald-500/30 transition-all">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center border border-emerald-500/30" x-text="staff.initials"></div>
-                            <div>
-                                <h4 class="text-base font-semibold text-white" x-text="staff.name"></h4>
-                                <span class="text-xs text-gray-400" x-text="staff.role + ' • Shift: ' + staff.shift"></span>
+        <!-- Staff Profiles Grid -->
+        <section aria-labelledby="staff-profiles-heading">
+            <h3 id="staff-profiles-heading" class="sr-only">Staff Profiles</h3>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($staffMembers as $member)
+                    <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-slate-700 hover:shadow-xl">
+                        <div>
+                            <!-- Profile Header -->
+                            <div class="flex items-start gap-4">
+                                @if ($member->photo_path)
+                                    <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->name }}" class="h-16 w-16 rounded-2xl object-cover border-2 border-emerald-500/30 shrink-0">
+                                @else
+                                    <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 text-xl font-bold text-emerald-300 border border-emerald-500/20">
+                                        {{ strtoupper(substr($member->name, 0, 2)) }}
+                                    </div>
+                                @endif
+
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-white text-base truncate">{{ $member->name }}</h4>
+                                        <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 border border-emerald-500/20">
+                                            Active
+                                        </span>
+                                    </div>
+                                    <p class="text-xs font-semibold text-emerald-400 mt-0.5 truncate">{{ $member->position ?: 'Stylist' }}</p>
+                                </div>
+                            </div>
+
+                            <!-- Details list -->
+                            <div class="mt-5 space-y-2.5 text-xs text-slate-300 border-t border-slate-800/80 pt-4">
+                                <div class="flex items-center gap-2.5 text-slate-300">
+                                    <svg class="h-4 w-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    <span class="truncate">{{ $member->phone ?: 'No contact number' }}</span>
+                                </div>
+
+                                <div class="flex items-center gap-2.5 text-slate-300">
+                                    <svg class="h-4 w-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    <span class="truncate">{{ $member->email }}</span>
+                                </div>
+
+                                <div class="flex items-start gap-2.5 text-slate-300">
+                                    <svg class="h-4 w-4 text-slate-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span class="truncate">{{ $member->address ?: 'No address specified' }}</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between sm:justify-end gap-6">
-                            <div>
-                                <span class="text-[10px] uppercase text-gray-400 block font-semibold">Commission</span>
-                                <span class="text-sm font-semibold text-emerald-300" x-text="staff.commission + '% Rate'"></span>
-                            </div>
-
-                            <div>
-                                <span class="text-[10px] uppercase text-gray-400 block font-semibold">Weekly Earnings</span>
-                                <span class="text-base font-bold text-emerald-400" x-text="'₱' + staff.earnings"></span>
-                            </div>
-
-                            <span class="px-2.5 py-1 rounded text-xs border font-medium"
-                                  :class="{
-                                      'bg-emerald-500/10 text-emerald-400 border-emerald-500/20': staff.status === 'On Duty',
-                                      'bg-purple-500/10 text-purple-400 border-purple-500/20': staff.status === 'With Client',
-                                      'bg-amber-500/10 text-amber-400 border-amber-500/20': staff.status === 'On Break',
-                                      'bg-gray-800 text-gray-300 border-white/10': staff.status === 'Scheduled'
-                                  }"
-                                  x-text="staff.status">
-                            </span>
-
-                            <button @click="deleteStaff(staff.id)" class="text-gray-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-500/10 transition-colors" title="Delete Staff Member">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
+                        <!-- Card Footer -->
+                        <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between">
+                            <span class="text-[11px] text-slate-500">Available for assignment</span>
+                            <form method="POST" action="{{ route('tenant.staff.destroy', $member) }}" onsubmit="return confirm('Remove {{ $member->name }} from staff profiles?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-xs font-semibold text-red-400 hover:text-red-300 transition">
+                                    Remove
+                                </button>
+                            </form>
                         </div>
+                    </article>
+                @empty
+                    <div class="col-span-full rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-12 text-center">
+                        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-800 text-slate-400 mb-3">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <h4 class="text-base font-semibold text-white">No staff profiles registered</h4>
+                        <p class="mt-1 text-xs text-slate-400 max-w-sm mx-auto">Add your salon stylists and team members so clients and admins can assign them to bookings and walk-ins.</p>
+                        <button type="button" @click="addModal = true" class="mt-4 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition">
+                            + Add First Staff Profile
+                        </button>
                     </div>
-                </template>
+                @endforelse
             </div>
-        </div>
+        </section>
 
-        <!-- Add Staff Modal -->
-        <div x-show="showModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" @keydown.escape.window="showModal = false">
-            <div class="bg-slate-900 border border-slate-800 rounded-xl w-full max-w-lg p-6 space-y-5 shadow-2xl" @click.away="showModal = false">
-                <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span class="text-emerald-400">👤</span> Add Staff Member
-                    </h3>
-                    <button @click="showModal = false" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
-                </div>
-
-                <form @submit.prevent="addStaff()" class="space-y-4">
+        <!-- Add Staff Profile Modal -->
+        <div x-show="addModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" x-cloak>
+            <div @click.away="addModal = false" class="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Full Name *</label>
-                        <input type="text" x-model="newStaff.name" placeholder="e.g. Jerome Evander Mantilla, Marcus Vance..." required class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                        <h3 class="text-lg font-bold text-white">Add Staff Profile</h3>
+                        <p class="text-xs text-slate-400">Input staff member details and photo for assignments</p>
+                    </div>
+                    <button type="button" @click="addModal = false" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+                </div>
+
+                <form method="POST" action="{{ route('tenant.staff.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
+                    @csrf
+
+                    <!-- 1. Full Name -->
+                    <div>
+                        <label for="name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name *</label>
+                        <input id="name" name="name" value="{{ old('name') }}" required placeholder="e.g. Maria Santos" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 2. Position -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Role / Specialty *</label>
-                            <input type="text" x-model="newStaff.role" placeholder="e.g. Senior Hair Stylist" required class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                            <label for="position" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Position / Role *</label>
+                            <input id="position" name="position" value="{{ old('position') }}" required placeholder="e.g. Senior Stylist, Barber" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
                         </div>
 
+                        <!-- 3. Contact Number -->
                         <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Shift Hours</label>
-                            <input type="text" x-model="newStaff.shift" placeholder="09:00 AM - 05:00 PM" class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Commission (%)</label>
-                            <input type="number" min="0" max="100" x-model="newStaff.commission" placeholder="55" class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Weekly Earnings (₱)</label>
-                            <input type="number" step="0.01" min="0" x-model="newStaff.earnings" placeholder="850.00" class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1.5">Status</label>
-                            <select x-model="newStaff.status" class="w-full px-4 py-2.5 bg-gray-950 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
-                                <option value="On Duty">On Duty</option>
-                                <option value="With Client">With Client</option>
-                                <option value="On Break">On Break</option>
-                                <option value="Scheduled">Scheduled</option>
-                            </select>
+                            <label for="phone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Contact Number</label>
+                            <input id="phone" name="phone" value="{{ old('phone') }}" placeholder="09123456789" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
-                        <button type="button" @click="showModal = false" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-medium rounded-xl transition-colors">
+                    <!-- 4. Address -->
+                    <div>
+                        <label for="address" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Address</label>
+                        <input id="address" name="address" value="{{ old('address') }}" placeholder="Street, Barangay, City" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                    </div>
+
+                    <!-- 5. Gmail / Email -->
+                    <div>
+                        <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Gmail / Email Address *</label>
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" required placeholder="staff@gmail.com" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                    </div>
+
+                    <!-- 6. Photo -->
+                    <div>
+                        <label for="photo" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Staff Photo</label>
+                        <input id="photo" name="photo" type="file" accept="image/*" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-500 file:text-slate-950 hover:file:bg-emerald-400 focus:outline-none">
+                        <p class="text-[11px] text-slate-500 mt-1">Upload a JPG, PNG, or WEBP photo (max 2MB).</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-800 flex justify-end gap-3">
+                        <button type="button" @click="addModal = false" class="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
                             Cancel
                         </button>
-                        <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-semibold rounded-xl transition-all shadow-lg shadow-emerald-500/20">
-                            Save Staff Member
+                        <button type="submit" class="rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/10">
+                            Save Staff Profile
                         </button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</x-admin-layout>
+</x-tenant-layout>

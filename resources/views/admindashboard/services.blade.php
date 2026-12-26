@@ -1,20 +1,17 @@
-<x-admin-layout>
-    <div x-data="{ 
-        showModal: false,
-        services: {{ json_encode($services) }},
-        newService: { name: '', category: 'Hair Care', price: '', duration: '', description: '' },
-        addService() {}
-    }" class="space-y-6">
+﻿<x-tenant-layout title="Service Menu">
+    <div x-data="{ showModal: false, services: {{ json_encode($services) }} }" class="space-y-8">
 
         <!-- Top Header Bar -->
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+        <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-8">
+            <div class="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-pink-500/10 blur-3xl"></div>
             <div>
-                <h2 class="text-2xl font-semibold tracking-tight text-white mb-1">Service menu</h2>
-                <p class="text-sm text-slate-400">Manage the services clients can discover and book.</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-pink-300">Catalog management</p>
+                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Service menu</h2>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-slate-400">Manage what clients can discover and book across your salon and approved branches.</p>
             </div>
-            <button @click="showModal = true" class="px-5 py-2.5 rounded-lg bg-pink-500/10 text-sm font-semibold text-pink-300 transition-colors hover:bg-pink-500/20">
+            <button @click="showModal = true" class="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-pink-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-pink-500/20 transition hover:bg-pink-400 sm:absolute sm:right-8 sm:top-8 sm:mt-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                <span>+ Add New Service</span>
+                <span>Add service</span>
             </button>
         </div>
 
@@ -22,45 +19,49 @@
             <div class="p-4 rounded-lg bg-emerald-400/10 border border-emerald-400/20 text-sm text-emerald-300">{{ session('success') }}</div>
         @endif
 
-        <!-- Service Summary Badge -->
-        <div class="flex items-center justify-between px-1">
+        <div class="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-[0.16em]">Your salon services</span>
-                <span class="text-xs px-2.5 py-1 rounded-lg bg-pink-400/10 text-pink-300 border border-pink-400/20 font-semibold" x-text="services.length + ' Added'"></span>
+                <span class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Showing services</span>
+                <span class="rounded-lg border border-pink-400/20 bg-pink-400/10 px-2.5 py-1 text-xs font-semibold text-pink-300" x-text="services.length + ' listed'"></span>
             </div>
         </div>
 
         <!-- Empty State (No Built-in Services) -->
-        <div x-show="services.length === 0" class="p-12 text-center rounded-xl bg-slate-900 border border-dashed border-slate-700 space-y-4">
-            <div class="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-400 flex items-center justify-center mx-auto text-3xl">
-                ✂️
+        <div x-show="services.length === 0" class="rounded-2xl border border-dashed border-slate-700 bg-slate-900 px-6 py-16 text-center">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-pink-400/20 bg-pink-500/10 text-pink-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12M6 20h12M8 4v4a4 4 0 004 4 4 4 0 004-4V4M8 20v-4a4 4 0 014-4 4 4 0 014 4v4"/></svg>
             </div>
             <div class="max-w-md mx-auto">
-                <h3 class="text-lg font-bold text-white mb-1">No Services Added Yet</h3>
-                <p class="text-sm text-gray-400 mb-6">Your service catalog is empty. Click the button below to manually add your own custom service names, pricing, and durations!</p>
-                <button @click="showModal = true" class="px-6 py-3 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-semibold rounded-xl text-sm transition-all shadow-lg shadow-pink-500/25 inline-flex items-center gap-2 cursor-pointer">
+                <h3 class="mb-1 mt-4 text-lg font-bold text-white">No services in this view</h3>
+                <p class="mb-6 text-sm text-slate-400">Add a service and assign it to the salon or an approved branch.</p>
+                <button @click="showModal = true" class="inline-flex items-center gap-2 rounded-lg bg-pink-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-pink-500/20 transition hover:bg-pink-400">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                    <span>+ Add Your First Service</span>
+                    <span>Add service</span>
                 </button>
             </div>
         </div>
 
         <!-- Manually Added Services Grid -->
-        <div x-show="services.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div x-show="services.length > 0" class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <template x-for="service in services" :key="service.id">
-                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-400/30 transition-all flex items-center justify-between gap-4">
+                <div class="group flex min-h-40 flex-col justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition hover:-translate-y-0.5 hover:border-pink-400/30 hover:shadow-xl hover:shadow-black/20 sm:flex-row sm:items-center">
                     <template x-if="service.image_path">
-                        <img :src="'{{ asset('storage') }}/' + service.image_path" :alt="service.name" class="w-16 h-16 rounded-lg object-cover border border-white/10">
+                        <img :src="'{{ asset('storage') }}/' + service.image_path" :alt="service.name" class="h-24 w-24 rounded-xl border border-white/10 object-cover">
                     </template>
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            <h4 class="text-base font-semibold text-white" x-text="service.name"></h4>
-                            <span class="text-[10px] uppercase px-2 py-0.5 rounded font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20" x-text="service.category"></span>
+                    <div class="min-w-0 flex-1 space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="text-lg font-semibold text-white" x-text="service.name"></h4>
+                            <span class="rounded-md border border-pink-400/20 bg-pink-400/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-pink-300" x-text="service.category"></span>
                         </div>
-                        <p class="text-xs text-gray-400" x-text="service.duration + ' Mins • ' + service.description"></p>
+                        <p class="text-sm text-slate-400" x-text="service.description || 'No description provided.'"></p>
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                            <span x-text="service.duration + ' minutes'"></span>
+                            <span class="text-slate-700">•</span>
+                            <span class="text-indigo-300" x-text="service.branch ? service.branch.branch_name : 'Main salon'"></span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-lg font-extrabold text-pink-400" x-text="'₱' + service.price"></span>
+                    <div class="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
+                        <span class="text-xl font-bold text-pink-300" x-text="'₱' + service.price"></span>
                         <form method="POST" action="{{ route('admin.services.destroy', ['service' => '__SERVICE_ID__']) }}" x-bind:action="'{{ route('admin.services.destroy', ['service' => '__SERVICE_ID__']) }}'.replace('__SERVICE_ID__', service.id)">
                             @csrf
                             @method('DELETE')
@@ -138,4 +139,5 @@
             </div>
         </div>
     </div>
-</x-admin-layout>
+</x-tenant-layout>
+

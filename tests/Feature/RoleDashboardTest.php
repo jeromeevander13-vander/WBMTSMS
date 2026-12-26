@@ -28,7 +28,7 @@ class RoleDashboardTest extends TestCase
             'salon_name' => 'Waiting Room Salon',
         ]);
 
-        $this->get(route('home'))
+        $this->get(route('salonplace'))
             ->assertOk()
             ->assertSee('North Star Salon')
             ->assertDontSee('Waiting Room Salon')
@@ -186,7 +186,10 @@ class RoleDashboardTest extends TestCase
             ->get(route('client.dashboard'))
             ->assertOk()
             ->assertSee('Pending requests')
-            ->assertSee('Pending');
+            ->assertSee('Pending')
+            ->assertSee('Salon locations')
+            ->assertSee('SALONIFY')
+            ->assertDontSee('Loyalty points');
 
         $this->actingAs($owner)
             ->get(route('admin.queue'))
@@ -219,22 +222,246 @@ class RoleDashboardTest extends TestCase
             ->assertSee('Haircut');
     }
 
-    public function test_super_admin_can_login_from_the_shared_login_page(): void
+    public function test_client_can_choose_a_stylist_when_booking(): void
     {
-        User::factory()->create([
+        $owner = User::factory()->create([
+            'role' => 'salon_owner',
+            'status' => 'approved',
+            'salon_name' => 'Stylist Hub Salon',
+        ]);
+        $staff = User::factory()->create([
+            'name' => 'Maria Stylist',
+            'role' => 'staff',
+            'owner_id' => $owner->id,
+            'position' => 'Senior Hair Stylist',
+        ]);
+        $client = User::factory()->create(['role' => 'client']);
+        $service = Service::create([
+            'owner_id' => $owner->id,
+            'name' => 'Hair Coloring',
+            'category' => 'Hair Care',
+            'price' => 1500,
+            'duration' => 90,
+        ]);
+
+        $this->actingAs($client)
+            ->get(route('client.booking', $owner))
+            ->assertOk()
+            ->assertSee('Preferred stylist')
+            ->assertSee('Maria Stylist (Senior Hair Stylist)');
+
+        $this->actingAs($client)
+            ->post(route('client.booking.store', $owner), [
+                'service_id' => $service->id,
+                'staff_id' => $staff->id,
+                'appointment_date' => today()->addDay()->toDateString(),
+                'appointment_time' => '13:00',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('appointments', [
+            'owner_id' => $owner->id,
+            'client_id' => $client->id,
+            'service_id' => $service->id,
+            'staff_id' => $staff->id,
+            'status' => 'pending',
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('tenant.online-bookings'))
+            ->assertOk()
+            ->assertSee('Maria Stylist');
+    }
+
+    public function test_client_sees_only_stylists_for_the_specific_salon_or_branch(): void
+    {
+        $owner = User::factory()->create([
+            'role' => 'salon_owner',
+            'status' => 'approved',
+            'salon_name' => 'Main Salon',
+        ]);
+        $branch = \App\Models\Branch::create([
+            'owner_id' => $owner->id,
+            'branch_name' => 'Branch 2',
+            'branch_address' => '456 Branch St',
+            'status' => 'approved',
+        ]);
+
+        $mainStaff = User::factory()->create([
+            'name' => 'Main Salon Stylist',
+            'role' => 'staff',
+            'owner_id' => $owner->id,
+            'branch_id' => null,
+        ]);
+
+        $branchStaff = User::factory()->create([
+            'name' => 'Branch 2 Stylist',
+            'role' => 'staff',
+            'owner_id' => $owner->id,
+            'branch_id' => $branch->id,
+        ]);
+
+        $client = User::factory()->create(['role' => 'client']);
+
+        // When booking main salon, should only see main salon staff (not branch 2 staff)
+        $this->actingAs($client)
+            ->get(route('client.booking', $owner))
+            ->assertOk()
+            ->assertSee('Main Salon Stylist')
+            ->assertDontSee('Branch 2 Stylist');
+
+        // When booking branch 2, should only see branch 2 staff (not main salon staff)
+        $this->actingAs($client)
+            ->get(route('client.booking', [$owner, 'branch_id' => $branch->id]))
+            ->assertOk()
+            ->assertSee('Branch 2 Stylist')
+            ->assertDontSee('Main Salon Stylist');
+    }
+
+    public function test_online_booking_clients_appear_in_crm_dashboard(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+        $client = User::factory()->create(['name' => 'Alex Online Client', 'role' => 'client']);
+        $service = Service::create([
+            'owner_id' => $owner->id,
+            'name' => 'Manicure',
+            'category' => 'Nails',
+            'price' => 300,
+            'duration' => 30,
+        ]);
+
+        Appointment::create([
+            'owner_id' => $owner->id,
+            'client_id' => $client->id,
+            'service_id' => $service->id,
+            'service_name' => $service->name,
+            'appointment_date' => today()->toDateString(),
+            'appointment_time' => '14:00',
+            'status' => 'confirmed',
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('tenant.crm'))
+            ->assertOk()
+            ->assertSee('Alex Online Client')
+            ->assertSee('Online Booking');
+    }
+
+    public function test_staff_can_manually_add_stamps_and_redeem_rewards_persistently(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+        $crmClient = \App\Models\CrmClient::create([
+            'owner_id' => $owner->id,
+            'name' => 'Walkin Customer',
+            'phone' => '09123456789',
+            'type' => 'walkin',
+            'stamps' => 0,
+            'visits' => 1,
+        ]);
+
+        $this->actingAs($owner)
+            ->post(route('tenant.crm.clients.add-stamp', $crmClient))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('crm_clients', [
+            'id' => $crmClient->id,
+            'stamps' => 1,
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('tenant.crm'))
+            ->assertOk()
+            ->assertSee('Walkin Customer');
+
+        $this->actingAs($owner)
+            ->post(route('tenant.crm.clients.remove-stamp', $crmClient))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('crm_clients', [
+            'id' => $crmClient->id,
+            'stamps' => 0,
+        ]);
+
+        $this->actingAs($owner)
+            ->post(route('tenant.crm.clients.redeem', $crmClient))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('crm_clients', [
+            'id' => $crmClient->id,
+            'stamps' => 0,
+        ]);
+    }
+
+    public function test_staff_can_update_loyalty_program_rules_persistently(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+
+        $this->actingAs($owner)
+            ->post(route('tenant.crm.loyalty-program.store'), [
+                'reward' => 'Free Haircut & Spa',
+                'stampsRequired' => 3,
+                'spendRequired' => 50,
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('loyalty_programs', [
+            'owner_id' => $owner->id,
+            'reward' => 'Free Haircut & Spa',
+            'stamps_required' => 3,
+            'spend_required' => 50,
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('tenant.crm'))
+            ->assertOk()
+            ->assertSee('Free Haircut', false);
+    }
+
+    public function test_super_admin_can_login_from_the_shared_login_page_using_either_visible_account_type(): void
+    {
+        $superAdmin = User::factory()->create([
             'email' => 'superadmin@gmail.com',
             'password' => '123456789',
             'role' => 'super_admin',
         ]);
 
-        $response = $this->post(route('login.store'), [
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertDontSee('>Admin</button>', false);
+
+        foreach (['client', 'salon_personnel'] as $role) {
+            $response = $this->post(route('login.store'), [
+                'email' => 'superadmin@gmail.com',
+                'password' => '123456789',
+                'role' => $role,
+            ]);
+
+            $response->assertRedirect(route('super-admin.dashboard'));
+            $this->assertAuthenticatedAs($superAdmin);
+            $this->post(route('logout'));
+        }
+    }
+
+    public function test_super_admin_can_login_from_the_separate_platform_access_page(): void
+    {
+        $superAdmin = User::factory()->create([
             'email' => 'superadmin@gmail.com',
             'password' => '123456789',
             'role' => 'super_admin',
+        ]);
+
+        $this->get(route('platform.login'))
+            ->assertOk()
+            ->assertSee('Administrator sign in')
+            ->assertDontSee('Salon Workspace');
+
+        $response = $this->post(route('platform.login.store'), [
+            'email' => 'superadmin@gmail.com',
+            'password' => '123456789',
         ]);
 
         $response->assertRedirect(route('super-admin.dashboard'));
-        $this->assertAuthenticatedAs(User::where('email', 'superadmin@gmail.com')->first());
+        $this->assertAuthenticatedAs($superAdmin);
     }
 
     public function test_owner_can_create_a_staff_account_and_staff_gets_staff_dashboard(): void
@@ -312,7 +539,8 @@ class RoleDashboardTest extends TestCase
             ->post(route('super-admin.salons.approve', $owner))
             ->assertRedirect();
 
-        $this->assertDatabaseHas('users', ['id' => $owner->id, 'status' => 'approved']);
+        $this->assertDatabaseHas('owner_applications', ['owner_id' => $owner->id, 'status' => 'approved']);
+        $this->assertSame('approved', $owner->fresh()->status);
     }
 
     public function test_pending_salon_owner_cannot_login(): void
@@ -330,5 +558,100 @@ class RoleDashboardTest extends TestCase
         ])->assertSessionHasErrors('email');
 
         $this->assertGuest();
+    }
+
+    public function test_staff_dashboard_route_redirects_to_combined_dashboard(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+        $staff = User::factory()->create(['role' => 'staff', 'owner_id' => $owner->id]);
+
+        $this->actingAs($staff)
+            ->get(route('staff.dashboard'))
+            ->assertRedirect(route('tenant.dashboard'));
+    }
+
+        public function test_salon_owner_has_full_management_access_on_combined_dashboard(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved', 'salon_name' => 'Prestige Hair Lounge']);
+
+        $response = $this->actingAs($owner)
+            ->get(route('tenant.dashboard'))
+            ->assertOk();
+
+        $response->assertSee('Prestige Hair Lounge')
+            ->assertSee('Point of Sale (POS)')
+            ->assertSee('Appointment Queue')
+            ->assertSee('Online Bookings')
+            ->assertSee('Service Menu')
+            ->assertSee('Staff Profiles')
+            ->assertSee('Sales Reports')
+            ->assertSee('Workspace Settings')
+            ->assertDontSee('Walk-in Queue')
+            ->assertDontSee('Branches')
+            ->assertDontSee('Client CRM');
+    }
+
+    public function test_owner_can_add_staff_profile_with_contact_address_and_photo(): void
+    {
+        Storage::fake('public');
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+        $photo = UploadedFile::fake()->create('stylist.jpg', 100, 'image/jpeg');
+
+        $response = $this->actingAs($owner)->post(route('tenant.staff.store'), [
+            'name'     => 'Sarah Stylist',
+            'position' => 'Senior Colorist',
+            'phone'    => '09123456789',
+            'address'  => 'Unit 4B Glam Tower, Makati',
+            'email'    => 'sarah.stylist@gmail.com',
+            'photo'    => $photo,
+        ]);
+
+        $response->assertRedirect();
+        $staff = User::where('email', 'sarah.stylist@gmail.com')->firstOrFail();
+        $this->assertSame('Sarah Stylist', $staff->name);
+        $this->assertSame('Senior Colorist', $staff->position);
+        $this->assertSame('09123456789', $staff->phone);
+        $this->assertSame('Unit 4B Glam Tower, Makati', $staff->address);
+        $this->assertNotNull($staff->photo_path);
+        Storage::disk('public')->assertExists($staff->photo_path);
+
+        $this->actingAs($owner)
+            ->get(route('tenant.staff'))
+            ->assertOk()
+            ->assertSee('Sarah Stylist')
+            ->assertSee('Senior Colorist')
+            ->assertSee('09123456789')
+            ->assertSee('Unit 4B Glam Tower, Makati')
+            ->assertSee('sarah.stylist@gmail.com')
+            ->assertSee(asset('storage/' . $staff->photo_path), false);
+    }
+
+    public function test_salon_owner_can_assign_staff_to_walk_in_queue(): void
+    {
+        $owner = User::factory()->create(['role' => 'salon_owner', 'status' => 'approved']);
+        $staff = User::factory()->create(['role' => 'staff', 'owner_id' => $owner->id, 'name' => 'Michael Stylist', 'position' => 'Master Barber']);
+
+        $this->actingAs($owner)
+            ->post(route('tenant.queue.store'), [
+                'name'     => 'John Client',
+                'phone'    => '09987654321',
+                'service'  => 'Haircut & Styling',
+                'staff_id' => $staff->id,
+            ])
+            ->assertRedirect();
+
+        $queueItem = \App\Models\QueueItem::where('client_name', 'John Client')->firstOrFail();
+        $this->assertSame($staff->id, $queueItem->staff_id);
+        $this->assertStringContainsString('Michael Stylist', $queueItem->staff_name);
+        $this->assertSame('waiting', $queueItem->status);
+
+        // Salon owner can seat client in chair and reassign staff if desired
+        $this->actingAs($owner)
+            ->post(route('tenant.queue.assign', $queueItem), [
+                'status' => 'in_chair',
+            ])
+            ->assertRedirect();
+
+        $this->assertSame('in_chair', $queueItem->fresh()->status);
     }
 }

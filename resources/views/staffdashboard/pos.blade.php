@@ -1,4 +1,4 @@
-<x-dynamic-component :component="request()->routeIs('admin.*') ? 'admin-layout' : 'staff-layout'" title="POS">
+<x-tenant-layout title="Point of Sale (POS)">
     <div x-data="{
         services: @js($services->map(fn ($service) => [
             'name' => $service->name,

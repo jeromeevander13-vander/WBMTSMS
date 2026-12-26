@@ -12,6 +12,7 @@ class Sale extends Model
 
     protected $fillable = [
         'owner_id',
+        'branch_id',
         'cashier_id',
         'items',
         'total',
@@ -37,5 +38,10 @@ class Sale extends Model
     public function cashier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'cashier_id');
+    }
+
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class);
     }
 }

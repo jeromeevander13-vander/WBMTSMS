@@ -1,0 +1,468 @@
+﻿<x-tenant-layout title="Salon Dashboard">
+    <div class="space-y-8" x-data="{ checkInModal: false }">
+
+        <!-- Top Welcome & Operational Header -->
+        <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 p-6 sm:p-8">
+            <div class="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-300">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            System Live & Operational
+                        </span>
+                        <span class="text-xs text-slate-500">&bull;</span>
+                        <span class="text-xs text-slate-400">{{ now()->format('l, F j, Y') }}</span>
+                    </div>
+                    <h1 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                        {{ auth()->user()?->salon_name ?? 'Salon Management' }}
+                    </h1>
+                    <p class="mt-1 text-sm text-slate-400">
+                        Welcome back, <span class="font-semibold text-slate-200">{{ auth()->user()->name }}</span>. You have full administrative control of salon operations, appointments, and staff.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" @click="checkInModal = true" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/10 transition hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>Check In Walk-in</span>
+                    </button>
+
+                    <a href="{{ route('tenant.pos') }}" class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/10 transition hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-300">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span>Open POS Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (($pendingAppointmentsCount ?? 0) > 0)
+            <!-- Pending Bookings Alert Banner -->
+            <div class="flex items-center justify-between gap-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/20 text-amber-300">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-white">
+                            {{ $pendingAppointmentsCount }} Online Booking {{ Str::plural('Request', $pendingAppointmentsCount) }} Pending Review
+                        </p>
+                        <p class="text-xs text-amber-300/80">Clients are waiting for your confirmation.</p>
+                    </div>
+                </div>
+                <a href="{{ route('tenant.online-bookings') }}" class="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400">
+                    Review Bookings &rarr;
+                </a>
+            </div>
+        @endif
+
+        <!-- Key Metrics Snapshot (6 KPI Cards) -->
+        <section aria-labelledby="metrics-heading">
+            <h2 id="metrics-heading" class="sr-only">Key Performance Indicators</h2>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+                <!-- Revenue -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Today's Revenue</p>
+                        <span class="rounded bg-emerald-500/10 p-1 text-emerald-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-emerald-300">₱{{ number_format((float) $todayRevenue, 2) }}</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ ($todaySalesCount ?? 0) > 0 ? ($todaySalesCount . ' sales recorded today') : 'No sales yet today' }}</p>
+                </div>
+
+                <!-- Appointments -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Appointments</p>
+                        <span class="rounded bg-amber-500/10 p-1 text-amber-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-amber-300">{{ $todayAppointmentsCount }}</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ $todayAppointmentsCount > 0 ? 'Scheduled for today' : 'No visits scheduled' }}</p>
+                </div>
+
+                <!-- Completed -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Completed</p>
+                        <span class="rounded bg-cyan-500/10 p-1 text-cyan-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-cyan-300">{{ $completedServicesCount }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Clients served today</p>
+                </div>
+
+                <!-- Queue Waiting -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Floor Queue</p>
+                        <span class="rounded bg-orange-500/10 p-1 text-orange-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-orange-300">{{ $waitingQueueCount ?? 0 }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Walk-ins waiting / chair</p>
+                </div>
+
+                <!-- Staff -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Staff / Stylists</p>
+                        <span class="rounded bg-emerald-500/10 p-1 text-emerald-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-indigo-300">{{ $staffCount }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Team members registered</p>
+                </div>
+
+                <!-- Services Menu -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-5 transition hover:border-slate-700">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">Services</p>
+                        <span class="rounded bg-pink-500/10 p-1 text-pink-400">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </span>
+                    </div>
+                    <p class="mt-4 text-2xl font-bold tracking-tight text-pink-300">{{ $servicesCount }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Offerings on catalog</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick System Management Navigation Grid (All 8 Modules) -->
+        <section aria-labelledby="management-hub-heading">
+            <div class="mb-4 flex items-center justify-between">
+                <div>
+                    <h2 id="management-hub-heading" class="text-base font-bold text-white">Salon Management Modules</h2>
+                    <p class="text-xs text-slate-400">Access all operations and administrative features in one place.</p>
+                </div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Owner Workspace</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- POS -->
+                <a href="{{ route('tenant.pos') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-sky-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-300 transition group-hover:bg-sky-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-sky-200">Point of Sale (POS)</p>
+                            <p class="text-xs text-slate-400">Cash register, cart & sales</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Walk-in Queue -->
+                <a href="{{ route('tenant.queue') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-amber-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-300 transition group-hover:bg-amber-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-amber-200">Walk-in Queue</p>
+                            <p class="text-xs text-slate-400">Assign staff & chair status</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Online Bookings -->
+                <a href="{{ route('tenant.online-bookings') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-cyan-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300 transition group-hover:bg-cyan-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-cyan-200">Online Bookings</p>
+                            <p class="text-xs text-slate-400">Confirm & manage schedules</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Services Menu -->
+                <a href="{{ route('tenant.services') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-pink-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-pink-500/10 text-pink-300 transition group-hover:bg-pink-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-pink-200">Service Menu</p>
+                            <p class="text-xs text-slate-400">Manage catalog & prices</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Staff Profiles -->
+                <a href="{{ route('tenant.staff') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-emerald-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-300 transition group-hover:bg-emerald-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-emerald-200">Staff Profiles</p>
+                            <p class="text-xs text-slate-400">Photos, contacts & positions</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Analytics & Reports -->
+                <a href="{{ route('tenant.reports') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-purple-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-500/10 text-purple-300 transition group-hover:bg-purple-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-purple-200">Sales Reports</p>
+                            <p class="text-xs text-slate-400">Sales ledger & cashier logs</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+                <!-- Analytics & Reports -->
+                <a href="{{ route('tenant.reports') }}" class="group rounded-xl border border-slate-800 bg-slate-900 p-4 transition hover:border-purple-500/40 hover:bg-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-500/10 text-purple-300 transition group-hover:bg-purple-500 group-hover:text-slate-950">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white group-hover:text-purple-200">Analytics & Reports</p>
+                            <p class="text-xs text-slate-400">Sales ledger & cashier logs</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Two Column Operational Overview: Appointments & Live Queue Floor -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+            <!-- Upcoming Appointments & Booking Requests -->
+            <section class="rounded-2xl border border-slate-800 bg-slate-900 p-6 flex flex-col justify-between" aria-labelledby="schedule-heading">
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <div>
+                            <h3 id="schedule-heading" class="text-lg font-bold text-white">Upcoming Appointments</h3>
+                            <p class="text-xs text-slate-400">Client bookings scheduled for your salon</p>
+                        </div>
+                        <a href="{{ route('tenant.online-bookings') }}" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition">
+                            View All &rarr;
+                        </a>
+                    </div>
+
+                    <div class="mt-4 space-y-3">
+                        @forelse ($upcomingAppointments as $appointment)
+                            <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-4 transition hover:border-slate-700">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <p class="font-semibold text-white">{{ $appointment->client?->name ?? 'Walk-in Client' }}</p>
+                                        <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $appointment->status === 'confirmed' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20' : ($appointment->status === 'pending' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-slate-800 text-slate-400') }}">
+                                            {{ ucfirst($appointment->status) }}
+                                        </span>
+                                    </div>
+                                    <p class="mt-1 text-xs text-cyan-300 font-medium">{{ $appointment->service_name }}</p>
+                                    <p class="text-[11px] text-slate-400">Stylist: <span class="text-slate-300">{{ $appointment->staff?->name ?? 'Any Stylist' }}</span></p>
+                                </div>
+
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <div class="text-right">
+                                        <p class="text-xs font-bold text-white">{{ date('g:i A', strtotime($appointment->appointment_time)) }}</p>
+                                        <p class="text-[11px] text-slate-500">{{ $appointment->appointment_date->format('M d, Y') }}</p>
+                                    </div>
+
+                                    @if ($appointment->status === 'pending')
+                                        <form method="POST" action="{{ route('tenant.online-bookings.status', $appointment) }}">
+                                            @csrf
+                                            <input type="hidden" name="status" value="confirmed">
+                                            <button type="submit" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition shadow">
+                                                Confirm
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </article>
+                        @empty
+                            <div class="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/40 p-6 text-center">
+                                <svg class="h-8 w-8 text-slate-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <p class="text-sm font-semibold text-slate-400">No scheduled appointments</p>
+                                <p class="mt-1 text-xs text-slate-500">Upcoming client bookings will appear here automatically.</p>
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Manage all client bookings, approvals, and statuses</span>
+                    <a href="{{ route('tenant.online-bookings') }}" class="font-semibold text-cyan-400 hover:text-cyan-300">Open Bookings &rarr;</a>
+                </div>
+            </section>
+
+            <!-- Live Floor Queue & Walk-ins -->
+            <section class="rounded-2xl border border-slate-800 bg-slate-900 p-6 flex flex-col justify-between" aria-labelledby="queue-heading">
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <div>
+                            <h3 id="queue-heading" class="text-lg font-bold text-white">Live Floor Queue</h3>
+                            <p class="text-xs text-slate-400">Current walk-in clients waiting for service</p>
+                        </div>
+                        <button type="button" @click="checkInModal = true" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition">
+                            + Check In Client
+                        </button>
+                    </div>
+
+                    <div class="mt-4 space-y-3">
+                        @if (isset($liveQueue) && $liveQueue->count() > 0)
+                            @foreach ($liveQueue as $item)
+                                <article class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 p-4 transition hover:border-slate-700">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <p class="font-semibold text-white">{{ $item->client_name }}</p>
+                                            <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $item->status === 'waiting' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-sky-500/10 text-sky-300 border border-sky-500/20' }}">
+                                                {{ ucfirst(str_replace('_', ' ', $item->status)) }}
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-xs text-amber-300">{{ $item->service_name }}</p>
+                                        <p class="text-[11px] text-slate-400">Stylist: <span class="text-slate-300">{{ $item->staff_name ?: ($item->staff?->name ?? 'Next Available') }}</span></p>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-400">{{ $item->created_at->diffForHumans(null, true) }}</span>
+                                </article>
+                            @endforeach
+                        @else
+                            <div class="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/40 p-6 text-center">
+                                <svg class="h-8 w-8 text-slate-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <p class="text-sm font-semibold text-slate-400">Floor queue is clear</p>
+                                <p class="mt-1 text-xs text-slate-500">No walk-in clients are currently in queue.</p>
+                                <button type="button" @click="checkInModal = true" class="mt-4 rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
+                                    + Check In Walk-in Client
+                                </button>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                    <span>Manage chair assignments and live waiting times</span>
+                    <a href="{{ route('tenant.queue') }}" class="font-semibold text-amber-400 hover:text-amber-300">Open Queue Manager &rarr;</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Recent Shift Sales & Cash Register Activity -->
+        <section class="rounded-2xl border border-slate-800 bg-slate-900 p-6" aria-labelledby="sales-heading">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div>
+                    <h3 id="sales-heading" class="text-lg font-bold text-white">Recent Cash Sales</h3>
+                    <p class="text-xs text-slate-400">Completed point of sale transactions recorded today</p>
+                </div>
+                <a href="{{ route('tenant.reports') }}" class="text-xs font-semibold text-purple-400 hover:text-purple-300 transition">
+                    View Full Sales Report &rarr;
+                </a>
+            </div>
+
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="bg-slate-950/80 text-[11px] uppercase tracking-wider text-slate-400">
+                        <tr>
+                            <th class="px-4 py-3 rounded-l-lg">Sale #</th>
+                            <th class="px-4 py-3">Cashier / Staff</th>
+                            <th class="px-4 py-3">Items</th>
+                            <th class="px-4 py-3">Amount</th>
+                            <th class="px-4 py-3">Cash / Change</th>
+                            <th class="px-4 py-3 rounded-r-lg text-right">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60">
+                        @if (isset($recentSales) && $recentSales->count() > 0)
+                            @foreach ($recentSales as $sale)
+                                <tr class="hover:bg-slate-800/40 transition">
+                                    <td class="px-4 py-3 font-mono font-bold text-white">#{{ $sale->id }}</td>
+                                    <td class="px-4 py-3 text-slate-200">{{ $sale->cashier?->name ?? 'Owner / Staff' }}</td>
+                                    <td class="px-4 py-3 text-xs text-slate-400">
+                                        {{ is_array($sale->items) ? count($sale->items) . ' service(s)' : '1 service' }}
+                                    </td>
+                                    <td class="px-4 py-3 font-semibold text-emerald-300">₱{{ number_format((float) $sale->total, 2) }}</td>
+                                    <td class="px-4 py-3 text-xs text-slate-400">
+                                        ₱{{ number_format((float) $sale->cash_received, 2) }} / ₱{{ number_format((float) $sale->change, 2) }}
+                                    </td>
+                                    <td class="px-4 py-3 text-right text-xs text-slate-400">{{ $sale->created_at->format('g:i A') }}</td>
+                                </tr>
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="6" class="px-4 py-8 text-center text-xs text-slate-500">
+                                    No sales transactions recorded today yet. <a href="{{ route('tenant.pos') }}" class="text-sky-400 underline hover:text-sky-300">Open POS Register</a> to record an in-person sale.
+                                </td>
+                            </tr>
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Quick Walk-in Check In Modal -->
+        <div x-show="checkInModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" x-cloak>
+            <div @click.away="checkInModal = false" class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                    <h4 class="text-lg font-bold text-white">Check In Walk-in Client</h4>
+                    <button type="button" @click="checkInModal = false" class="text-slate-400 hover:text-white">&times;</button>
+                </div>
+
+                <form method="POST" action="{{ route('tenant.queue.store') }}" class="mt-4 space-y-4">
+                    @csrf
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Client Name</label>
+                        <input type="text" name="name" required placeholder="e.g. Maria Santos" class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Phone Number (Optional)</label>
+                        <input type="text" name="phone" placeholder="09123456789" class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Service Requested</label>
+                        @if (isset($services) && $services->count() > 0)
+                            <select name="service" required class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+                                <option value="">Select Service...</option>
+                                @foreach ($services as $srv)
+                                    <option value="{{ $srv->name }}">{{ $srv->name }} (₱{{ number_format((float) $srv->price, 2) }})</option>
+                                @endforeach
+                            </select>
+                        @else
+                            <input type="text" name="service" required placeholder="e.g. Haircut & Wash" class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+                        @endif
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Assign Staff / Stylist</label>
+                        <select name="staff_id" class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+                            <option value="">Next Available Stylist</option>
+                            @if (isset($staffMembers) && $staffMembers->count() > 0)
+                                @foreach ($staffMembers as $staff)
+                                    <option value="{{ $staff->id }}">{{ $staff->name }} - {{ $staff->position ?: 'Stylist' }}</option>
+                                @endforeach
+                            @endif
+                        </select>
+                        <p class="text-[11px] text-slate-500 mt-1">Assign preferred staff or any available stylist.</p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" @click="checkInModal = false" class="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-800">
+                            Cancel
+                        </button>
+                        <button type="submit" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition">
+                            Check In to Queue
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</x-tenant-layout>
+

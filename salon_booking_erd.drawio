@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" modified="2026-10-24T07:40:00.000Z" agent="Copilot" version="24.7.17">
+  <diagram id="salon-booking-erd" name="Salon Booking ERD">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="client" value="&lt;b&gt;CLIENTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;name&lt;br&gt;phone&lt;br&gt;email (unique)&lt;br&gt;email_verified_at (nullable)&lt;br&gt;password&lt;br&gt;remember_token (nullable)&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="45" y="230" width="250" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="salon_owner" value="&lt;b&gt;SALON_OWNERS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;name&lt;br&gt;phone&lt;br&gt;email (unique)&lt;br&gt;email_verified_at (nullable)&lt;br&gt;password&lt;br&gt;remember_token (nullable)&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="465" y="25" width="250" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="superadmin" value="&lt;b&gt;SUPERADMINS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;name&lt;br&gt;phone&lt;br&gt;email (unique)&lt;br&gt;email_verified_at (nullable)&lt;br&gt;password&lt;br&gt;remember_token (nullable)&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="865" y="25" width="250" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="salon" value="&lt;b&gt;SALONS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; owner_id -&gt; salon_owners.id&lt;br&gt;name&lt;br&gt;address&lt;br&gt;phone&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="465" y="285" width="250" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="services" value="&lt;b&gt;SERVICES&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; salon_id -&gt; salons.id&lt;br&gt;name&lt;br&gt;price&lt;br&gt;duration&lt;br&gt;description&lt;br&gt;category&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="45" y="590" width="250" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="appointments" value="&lt;b&gt;APPOINTMENTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; client_id -&gt; clients.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; salon_id -&gt; salons.id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; service_id -&gt; services.id&lt;br&gt;appointment_date&lt;br&gt;appointment_time&lt;br&gt;status&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="465" y="590" width="250" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_owner_salon" value="owns (1 to many)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#82b366;fontSize=12;" edge="1" parent="1" source="salon_owner" target="salon">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_client_appointment" value="books (1 to many)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#6c8ebf;fontSize=12;" edge="1" parent="1" source="client" target="appointments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_salon_appointment" value="receives (1 to many)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#d6b656;fontSize=12;" edge="1" parent="1" source="salon" target="appointments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_salon_service" value="offers (1 to many)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#9673a6;fontSize=12;" edge="1" parent="1" source="salon" target="services">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_service_appointment" value="is booked in (1 to many)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#9673a6;fontSize=12;" edge="1" parent="1" source="services" target="appointments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_note" value="&lt;b&gt;CURRENT DATABASE NOTES&lt;/b&gt;&lt;hr&gt;SUPERADMINS are currently stored in users with role = super_admin; there is no separate superadmins table.&lt;br&gt;&lt;br&gt;Owner verification fields are stored separately in owner_applications: valid_id_path, business_permit_path, status, rejection_reason. That table is not included to keep this diagram at six tables." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="805" y="335" width="330" height="215" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

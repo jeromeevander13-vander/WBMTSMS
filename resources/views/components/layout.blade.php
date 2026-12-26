@@ -1,4 +1,4 @@
-@props(['landing' => false])
+@props(['landing' => false, 'salonHome' => false])
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -49,16 +49,36 @@
         {{ $slot }}
     </main>
 
-    @if (!$landing)
-    <footer class="bg-gray-900 border-t border-white/5 py-12 mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center mb-4 opacity-75">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+    <footer class="border-t py-10 {{ $salonHome ? 'border-[#345244] bg-[#19372b] text-[#e2e8e2]' : 'border-white/10 bg-[#0a0a0a] text-zinc-400' }}">
+        <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr] lg:px-10">
+            <div>
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[.16em] {{ $salonHome ? 'text-[#ffb7a5]' : 'text-white' }}">
+                    <x-salon-mark class="h-8 w-8" />
+                    <span>SALONIFY</span>
+                </a>
+                <p class="mt-3 max-w-xs text-sm leading-6 {{ $salonHome ? 'text-[#c5d0c8]' : 'text-zinc-500' }}">A calmer way to manage salons, bookings, services, and client relationships.</p>
             </div>
-            <p class="text-gray-400 text-sm font-medium">Salonify — Free Centralized Web-Based Multi-Tenant Salon Management Platform</p>
-            <p class="text-gray-600 text-xs mt-2">Designed for Salon Owners, Staff & Clients</p>
+
+            <div>
+                <h2 class="text-[10px] font-semibold uppercase tracking-[.24em] {{ $salonHome ? 'text-[#ffb7a5]' : 'text-lime-200' }}">Explore</h2>
+                <div class="mt-3 flex flex-col gap-2 text-sm">
+                    <a href="{{ route('features') }}" class="transition hover:text-white">Features</a>
+                    <a href="{{ route('how-it-works') }}" class="transition hover:text-white">How it works</a>
+                    <a href="{{ route('salonplace') }}" class="transition hover:text-white">SalonPlace</a>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-[10px] font-semibold uppercase tracking-[.24em] {{ $salonHome ? 'text-[#ffb7a5]' : 'text-lime-200' }}">Account</h2>
+                <div class="mt-3 flex flex-col gap-2 text-sm">
+                    <a href="{{ route('login') }}" class="transition hover:text-white">Sign in</a>
+                    <a href="{{ route('signup') }}" class="transition hover:text-white">Register</a>
+                </div>
+            </div>
+        </div>
+        <div class="mx-auto mt-8 max-w-7xl border-t px-5 pt-5 text-xs sm:px-8 lg:px-10 {{ $salonHome ? 'border-[#345244] text-[#c5d0c8]' : 'border-white/10 text-zinc-600' }}">
+            © {{ date('Y') }} Salonify. Built for independent salons.
         </div>
     </footer>
-    @endif
 </body>
 </html>

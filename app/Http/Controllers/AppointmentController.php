@@ -19,18 +19,32 @@ class AppointmentController extends Controller
 
         $validated = $request->validate([
             'service_id' => ['required', 'integer', 'exists:services,id'],
+            'staff_id' => ['nullable', 'integer', 'exists:users,id'],
             'appointment_date' => ['required', 'date', 'after_or_equal:today'],
             'appointment_time' => ['required', 'date_format:H:i'],
         ]);
         $service = Service::where('id', $validated['service_id'])
             ->where('owner_id', $salon->id)
+            ->when($request->integer('branch_id'), fn ($query) => $query->where('branch_id', $request->integer('branch_id')))
             ->firstOrFail();
+
+        $staffId = null;
+        if (!empty($validated['staff_id'])) {
+            $staffMember = User::where('id', $validated['staff_id'])
+                ->where('role', 'staff')
+                ->where('owner_id', $salon->id)
+                ->when($request->integer('branch_id'), fn ($query) => $query->where('branch_id', $request->integer('branch_id')))
+                ->when(!$request->integer('branch_id'), fn ($query) => $query->whereNull('branch_id'))
+                ->firstOrFail();
+            $staffId = $staffMember->id;
+        }
 
         Appointment::create([
             'owner_id' => $service->owner_id,
             'client_id' => $client->id,
             'service_id' => $service->id,
             'service_name' => $service->name,
+            'staff_id' => $staffId,
             'appointment_date' => $validated['appointment_date'],
             'appointment_time' => $validated['appointment_time'],
             'status' => 'pending',

@@ -1,8 +1,17 @@
-<x-dynamic-component :component="request()->routeIs('admin.*') ? 'admin-layout' : 'staff-layout'" title="Reports">
+﻿<x-tenant-layout :title="auth()->user()?->role === 'salon_owner' ? 'Business Analytics & Reports' : 'Shift Sales Reports'">
     <div class="space-y-6">
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-            <h2 class="text-2xl font-semibold tracking-tight text-white mb-1">Sales reports</h2>
-            <p class="text-sm text-slate-400">Cash sales recorded by your salon team.</p>
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider {{ auth()->user()?->role === 'salon_owner' ? 'text-purple-400' : 'text-emerald-400' }}">
+                    {{ auth()->user()?->role === 'salon_owner' ? 'Owner Business Analytics' : 'Staff Shift Ledger' }}
+                </span>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight text-white mt-1">
+                {{ auth()->user()?->role === 'salon_owner' ? 'Business Analytics & Sales Reports' : 'Recorded Shift Transactions' }}
+            </h2>
+            <p class="text-sm text-slate-400 mt-1">
+                {{ auth()->user()?->role === 'salon_owner' ? 'Comprehensive revenue tracking, cashier breakdowns, and POS transaction history.' : 'All payments recorded during your salon shift.' }}
+            </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -46,4 +55,5 @@
             @endforelse
         </div>
     </div>
-</x-dynamic-component>
+</x-tenant-layout>
+

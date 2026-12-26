@@ -1,4 +1,4 @@
-<x-staff-layout title="Online Bookings">
+<x-tenant-layout title="Online Bookings">
     <div class="space-y-6">
         <section class="p-6 rounded-2xl bg-gray-900 border border-white/10 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
             <div>
@@ -20,6 +20,22 @@
                             </div>
                             <p class="text-sm text-cyan-300 mt-2">{{ $booking->service_name }}</p>
                             <p class="text-xs text-gray-400 mt-1">{{ $booking->appointment_date->format('M d, Y') }} at {{ date('g:i A', strtotime($booking->appointment_time)) }} · {{ $booking->client->email }}</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <form method="POST" action="{{ route('tenant.online-bookings.assign', $booking) }}" class="flex items-center gap-2">
+                                    @csrf
+                                    <label class="text-xs text-slate-400">Assigned Stylist:</label>
+                                    <select name="staff_id" onchange="this.form.submit()" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-white outline-none focus:border-cyan-400">
+                                        <option value="">Any Available Stylist</option>
+                                        @if (isset($staffMembers))
+                                            @foreach ($staffMembers as $staff)
+                                                <option value="{{ $staff->id }}" @selected($booking->staff_id == $staff->id)>
+                                                    {{ $staff->name }} ({{ $staff->position ?: 'Stylist' }})
+                                                </option>
+                                            @endforeach
+                                        @endif
+                                    </select>
+                                </form>
+                            </div>
                         </div>
                         @if ($booking->status === 'pending')
                             <div class="flex gap-2 shrink-0">
@@ -45,4 +61,4 @@
             </div>
         </section>
     </div>
-</x-staff-layout>
+</x-tenant-layout>

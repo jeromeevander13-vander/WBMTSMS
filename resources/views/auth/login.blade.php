@@ -16,7 +16,7 @@
                     
                     Salonify
                 </a>
-                <h1 class="mt-8 text-3xl font-bold tracking-tight text-white">Welcome back</h1>
+                <h1 class="mt-8 text-3xl font-bold tracking-tight text-white">{{ $adminLogin ? 'Administrator sign in' : 'Welcome back' }}</h1>
                 <p class="mt-2 text-sm text-slate-400">Please enter your details to sign in.</p>
             </div>
 
@@ -25,19 +25,19 @@
             @endif
 
             <section class="rounded-2xl border border-slate-800/60 bg-slate-900/50 p-6 shadow-2xl shadow-black/30 backdrop-blur-sm sm:p-8">
-                <form method="POST" action="{{ route('login.store') }}" class="space-y-6" x-data="{ role: '{{ old('role', 'client') }}' }">
+                <form method="POST" action="{{ $adminLogin ? route('platform.login.store') : route('login.store') }}" class="space-y-6" x-data="{ role: '{{ old('role', 'client') }}' }">
                     @csrf
-                    <input type="hidden" name="role" :value="role">
+                    @unless ($adminLogin)
+                        <input type="hidden" name="role" :value="role">
 
-                    <fieldset>
-                        <legend class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Account type</legend>
-                        <div class="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1 sm:grid-cols-4">
-                            <button type="button" @click="role = 'client'" :class="role === 'client' ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors">Client</button>
-                            <button type="button" @click="role = 'staff'" :class="role === 'staff' ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors">Staff</button>
-                            <button type="button" @click="role = 'salon_owner'" :class="role === 'salon_owner' ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors">Owner</button>
-                            <button type="button" @click="role = 'super_admin'" :class="role === 'super_admin' ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors">Admin</button>
-                        </div>
-                    </fieldset>
+                        <fieldset>
+                            <legend class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Account type</legend>
+                            <div class="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
+                                <button type="button" @click="role = 'client'" :class="role === 'client' ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors">Client</button>
+                                <button type="button" @click="role = 'salon_personnel'" :class="(role === 'salon_personnel' || role === 'salon_owner' || role === 'staff') ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/10' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors">Salon Workspace</button>
+                            </div>
+                        </fieldset>
+                    @endunless
 
                     <div>
                         <label for="email" class="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Email address</label>
@@ -57,12 +57,14 @@
                     </button>
                 </form>
 
-                <div class="mt-7 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
-                    Need an account?
-                    <a href="{{ route('signup', ['role' => 'client']) }}" class="font-medium text-orange-300 transition-colors hover:text-orange-200">Sign up as a client</a>
-                    <span class="mx-1">or</span>
-                    <a href="{{ route('signup', ['role' => 'salon_owner']) }}" class="font-medium text-orange-300 transition-colors hover:text-orange-200">salon owner</a>.
-                </div>
+                @unless ($adminLogin)
+                    <div class="mt-7 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
+                        Need an account?
+                        <a href="{{ route('signup', ['role' => 'client']) }}" class="font-medium text-orange-300 transition-colors hover:text-orange-200">Sign up as a client</a>
+                        <span class="mx-1">or</span>
+                        <a href="{{ route('signup', ['role' => 'salon_owner']) }}" class="font-medium text-orange-300 transition-colors hover:text-orange-200">salon owner</a>.
+                    </div>
+                @endunless
             </section>
             <p class="mt-6 text-center text-xs text-slate-600">Secure access to your salon experience.</p>
         </div>
