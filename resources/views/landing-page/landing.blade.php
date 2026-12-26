@@ -443,26 +443,72 @@
                     <a href="{{ route('salonplace') }}" class="salon-directory-link inline-flex items-center gap-2 text-sm font-semibold">See all salons <span aria-hidden="true">→</span></a>
                 </div>
 
-                <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @forelse ($salons->take(3) as $salon)
-                        <a href="{{ route('client.booking', $salon) }}" class="salon-card group rounded-2xl p-5 sm:p-6">
+                        @php
+                            $delayClass = match ($loop->index) {
+                                1 => 'delay-100',
+                                2 => 'delay-200',
+                                default => '',
+                            };
+                        @endphp
+                        <a
+                            href="{{ route('client.booking', $salon) }}"
+                            x-data="{ shown: false }"
+                            x-intersect.once="shown = true"
+                            :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                            class="salon-card group rounded-3xl p-6 transition-all duration-700 ease-out sm:p-7 {{ $delayClass }}"
+                        >
                             <div class="flex items-start justify-between gap-4">
                                 <div>
-                                    <span class="text-[10px] font-semibold uppercase tracking-[.16em]" style="color: var(--salon-plum)">Approved salon</span>
-                                    <h3 class="mt-3 text-xl font-semibold">{{ $salon->salon_name }}</h3>
+                                    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.14em]" style="background: #f9ebe5; color: var(--salon-coral-hover)">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        Approved salon
+                                    </span>
+                                    <h3 class="mt-3.5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">{{ $salon->salon_name }}</h3>
                                 </div>
-                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg" style="background: #f8e9e3; color: var(--salon-plum)" aria-hidden="true">↗</span>
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style="background: #f8e9e3; color: var(--salon-plum)" aria-hidden="true">↗</span>
                             </div>
                             <p class="mt-4 min-h-12 text-sm leading-6" style="color: var(--salon-muted)">{{ $salon->salon_address ?: 'Open the salon profile to see services and details.' }}</p>
-                            <span class="mt-5 inline-block w-full border-t pt-4 text-sm font-medium" style="border-color: var(--salon-line); color: var(--salon-plum)">View salon and services</span>
+                            <span class="mt-5 flex w-full items-center justify-between border-t pt-4 text-sm font-semibold" style="border-color: var(--salon-line); color: var(--salon-forest)">
+                                <span>View salon and services</span>
+                                <span class="transition-transform duration-200 group-hover:translate-x-1" style="color: var(--salon-coral-hover)" aria-hidden="true">→</span>
+                            </span>
                         </a>
                     @empty
-                        <div class="rounded-2xl border border-dashed p-7 sm:col-span-2 lg:col-span-3" style="border-color: rgba(255,248,243,.35); background: rgba(255,248,243,.08)">
+                        <div class="rounded-3xl border border-dashed p-7 sm:col-span-2 lg:col-span-3" style="border-color: rgba(250,247,242,.35); background: rgba(250,247,242,.08)">
                             <h3 class="font-semibold">New salons are on their way</h3>
                             <p class="salon-directory-copy mt-2 text-sm leading-6">There are no approved salons to show just yet. Check back soon or register your salon to join the directory.</p>
                             <a href="{{ route('signup', ['role' => 'salon_owner']) }}" class="salon-directory-link mt-4 inline-block text-sm font-semibold underline underline-offset-4">Register a salon →</a>
                         </div>
                     @endforelse
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Conversion CTA Banner -->
+        <section class="py-16 sm:py-20" style="background: var(--salon-ivory)">
+            <div
+                x-data="{ shown: false }"
+                x-intersect.once="shown = true"
+                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                class="mx-auto max-w-7xl px-5 transition-all duration-700 ease-out sm:px-8 lg:px-10"
+            >
+                <div class="relative overflow-hidden rounded-3xl p-8 text-white shadow-2xl sm:p-12 lg:flex lg:items-center lg:justify-between lg:p-14" style="background: linear-gradient(135deg, var(--salon-forest) 0%, var(--salon-forest-soft) 100%)">
+                    <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-25 blur-3xl" style="background: var(--salon-coral)" aria-hidden="true"></div>
+                    <div class="relative max-w-xl">
+                        <p class="text-[11px] font-semibold uppercase tracking-[.22em]" style="color: var(--salon-peach)">Ready to launch?</p>
+                        <h2 class="salon-serif mt-2 text-3xl sm:text-4xl lg:text-5xl">Modernize your salon operations today.</h2>
+                        <p class="mt-3 text-sm leading-6 text-white/75 sm:text-base">Set up your multi-branch workspace in minutes—completely free, with bookings, live queue, POS, and CRM included.</p>
+                    </div>
+                    <div class="relative mt-7 flex flex-wrap items-center gap-3.5 lg:mt-0 lg:shrink-0">
+                        <a href="{{ route('signup', ['role' => 'salon_owner']) }}" class="salon-cta inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[.12em]">
+                            Create workspace <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="{{ route('salonplace') }}" class="salon-outline inline-flex items-center rounded-full px-6 py-3.5 text-xs font-medium">
+                            Browse salons
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
