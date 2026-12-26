@@ -10,9 +10,8 @@
 <body class="min-h-screen bg-[#0b0e13] text-slate-100 antialiased" x-data="{ profileOpen: false }">
     <nav class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#10141b]/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-            <a href="{{ route('client.dashboard') }}" class="flex items-center gap-3" aria-label="Salonify home">
-                <x-salon-mark class="h-9 w-9" />
-                <span class="text-sm font-bold tracking-[.14em] text-white">SALONIFY</span>
+            <a href="{{ route('client.dashboard') }}" class="flex items-center" aria-label="Salonify home">
+                <x-salon-mark class="h-10 w-auto" />
             </a>
             <div class="flex items-center gap-2 sm:gap-5">
                 <a href="#my-bookings" class="hidden text-sm font-medium text-slate-400 transition-colors hover:text-white sm:block">My bookings</a>

@@ -54,9 +54,8 @@
     <footer class="border-t py-10 {{ $salonHome ? 'border-[#23473a] bg-[#0d211a] text-[#e2e8e2]' : 'border-white/10 bg-[#0a0a0a] text-zinc-400' }}">
         <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr] lg:px-10">
             <div>
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[.16em] {{ $salonHome ? 'text-[#ffc0af]' : 'text-white' }}">
-                    <x-salon-mark class="h-8 w-8" />
-                    <span>SALONIFY</span>
+                <a href="{{ route('home') }}" class="inline-flex items-center {{ $salonHome ? 'text-[#ffc0af]' : 'text-white' }}" aria-label="Salonify home">
+                    <x-salon-mark class="h-10 w-auto" />
                 </a>
                 <p class="mt-3 max-w-xs text-sm leading-6 {{ $salonHome ? 'text-[#c5d0c8]' : 'text-zinc-500' }}">A calmer way to manage salons, bookings, services, and client relationships.</p>
             </div>

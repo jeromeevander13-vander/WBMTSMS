@@ -73,9 +73,8 @@
         class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 transition-all duration-300 sm:px-8 lg:px-10"
         :class="scrolled ? 'min-h-[64px]' : 'min-h-[76px]'"
     >
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 text-white" aria-label="Salonify home">
-            <x-salon-mark />
-            <span class="text-base font-semibold tracking-[.12em]">SALONIFY</span>
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center text-white" aria-label="Salonify home">
+            <x-salon-mark class="h-11 w-auto" />
         </a>
 
         <button type="button" id="salon-site-menu-button" class="rounded-lg border border-white/30 p-2 text-white lg:hidden" aria-controls="salon-site-mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
