@@ -222,6 +222,129 @@
             </div>
         </section>
 
+        <!-- Trust Metrics Strip -->
+        <section class="border-b py-8 sm:py-10" style="border-color: var(--salon-line); background: var(--salon-surface)">
+            <div
+                x-data="{ shown: false }"
+                x-intersect.once="shown = true"
+                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+                class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 transition-all duration-700 ease-out sm:px-8 lg:grid-cols-4 lg:px-10"
+            >
+                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Multi-Branch</p>
+                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Centralized Salon Control</p>
+                </div>
+                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Real-Time</p>
+                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Walk-in Queue &amp; Chairs</p>
+                </div>
+                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">POS + CRM</p>
+                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Sales &amp; Client Loyalty</p>
+                </div>
+                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">100% Free</p>
+                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">No Setup Fees</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Features Grid -->
+        <section class="relative py-20 sm:py-24" style="background: var(--salon-ivory)">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div
+                    x-data="{ shown: false }"
+                    x-intersect.once="shown = true"
+                    :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                    class="flex flex-col gap-4 transition-all duration-700 ease-out sm:flex-row sm:items-end sm:justify-between"
+                >
+                    <div class="max-w-2xl">
+                        <p class="text-[11px] font-semibold uppercase tracking-[.22em]" style="color: var(--salon-coral-hover)">Built for modern salons</p>
+                        <h2 class="salon-serif mt-2 text-4xl leading-tight sm:text-5xl" style="color: var(--salon-forest)">Everything your front desk and stylists need.</h2>
+                    </div>
+                    <a href="{{ route('features') }}" class="inline-flex items-center gap-2 text-sm font-semibold transition hover:opacity-80" style="color: var(--salon-forest)">
+                        Explore all features <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+                    <!-- Feature 1 -->
+                    <article
+                        x-data="{ shown: false }"
+                        x-intersect.once="shown = true"
+                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                        class="salon-card group rounded-3xl p-7 transition-all duration-700 ease-out sm:col-span-2 lg:col-span-3"
+                    >
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">01</span>
+                            <span class="rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider" style="border-color: var(--salon-line); color: var(--salon-muted)">Scheduling</span>
+                        </div>
+                        <h3 class="mt-6 text-2xl font-semibold tracking-tight" style="color: var(--salon-forest)">Smart Online Booking</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Clients pick their branch, service, and preferred stylist in seconds—automatically preventing double bookings.</p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full px-3 py-1 text-xs font-medium" style="background: var(--salon-ivory); color: var(--salon-forest)">Instant Confirmation</span>
+                            <span class="rounded-full px-3 py-1 text-xs font-medium" style="background: var(--salon-ivory); color: var(--salon-forest)">Stylist Assignment</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 2 -->
+                    <article
+                        x-data="{ shown: false }"
+                        x-intersect.once="shown = true"
+                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-100 duration-700 ease-out sm:col-span-2 lg:col-span-3"
+                    >
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold" style="background: #e9f3ee; color: var(--salon-forest)">02</span>
+                            <span class="rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider" style="border-color: var(--salon-line); color: var(--salon-muted)">Front Desk</span>
+                        </div>
+                        <h3 class="mt-6 text-2xl font-semibold tracking-tight" style="color: var(--salon-forest)">Live Walk-In Queue</h3>
+                        <p class="mt-2.5 text-sm leading-6" style="color: var(--salon-muted)">Keep walk-in guests and scheduled appointments balanced in real time so nobody is left guessing wait times.</p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="rounded-full px-3 py-1 text-xs font-medium" style="background: var(--salon-ivory); color: var(--salon-forest)">Live Wait Status</span>
+                            <span class="rounded-full px-3 py-1 text-xs font-medium" style="background: var(--salon-ivory); color: var(--salon-forest)">Zero Paper Logs</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 3 -->
+                    <article
+                        x-data="{ shown: false }"
+                        x-intersect.once="shown = true"
+                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-150 duration-700 ease-out lg:col-span-2"
+                    >
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">03</span>
+                        <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">POS &amp; Daily Sales</h3>
+                        <p class="mt-2 text-sm leading-6" style="color: var(--salon-muted)">Record completed services, track daily revenue per branch, and keep clean financial summaries.</p>
+                    </article>
+
+                    <!-- Feature 4 -->
+                    <article
+                        x-data="{ shown: false }"
+                        x-intersect.once="shown = true"
+                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-200 duration-700 ease-out lg:col-span-2"
+                    >
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #e9f3ee; color: var(--salon-forest)">04</span>
+                        <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">Client CRM &amp; Loyalty</h3>
+                        <p class="mt-2 text-sm leading-6" style="color: var(--salon-muted)">Remember visit history, preferences, and reward returning guests with built-in loyalty programs.</p>
+                    </article>
+
+                    <!-- Feature 5 -->
+                    <article
+                        x-data="{ shown: false }"
+                        x-intersect.once="shown = true"
+                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                        class="salon-card group rounded-3xl p-7 transition-all delay-300 duration-700 ease-out sm:col-span-2 lg:col-span-2"
+                    >
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-xs font-bold" style="background: #f9ebe5; color: var(--salon-coral-hover)">05</span>
+                        <h3 class="mt-5 text-xl font-semibold tracking-tight" style="color: var(--salon-forest)">Multi-Branch Control</h3>
+                        <p class="mt-2 text-sm leading-6" style="color: var(--salon-muted)">Manage staff accounts, services, and branch performance from one unified owner dashboard.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="salon-directory">
             <div class="mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:px-10">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
