@@ -94,6 +94,24 @@
         .salon-enter-delay-2 { animation-delay: .2s; }
         .salon-enter-delay-3 { animation-delay: .3s; }
 
+        @keyframes salonMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .salon-marquee-wrap {
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .salon-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: salonMarquee 26s linear infinite;
+        }
+        .salon-marquee-wrap:hover .salon-marquee-track {
+            animation-play-state: paused;
+        }
+
         @media (max-width: 640px) {
             .salon-hero { aspect-ratio: auto; min-height: 690px; }
             .salon-hero-photo { object-fit: contain; object-position: center; }
@@ -107,7 +125,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .salon-cta, .salon-outline, .salon-directory-link, .salon-card { transition: none; }
-            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
+            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3, .salon-marquee-track { animation: none; }
         }
     </style>
 
@@ -159,29 +177,30 @@
             </div>
         </section>
 
-        <!-- Trust Metrics Strip -->
+        <!-- Trust Metrics Strip (Infinite Marquee) -->
         <section class="border-b py-8 sm:py-10" style="border-color: var(--salon-line); background: var(--salon-surface)">
-            <div
-                x-data="{ shown: false }"
-                x-intersect.once="shown = true"
-                :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
-                class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 transition-all duration-700 ease-out sm:px-8 lg:grid-cols-4 lg:px-10"
-            >
-                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
-                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Multi-Branch</p>
-                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Centralized Salon Control</p>
-                </div>
-                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
-                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Real-Time</p>
-                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Walk-in Queue &amp; Chairs</p>
-                </div>
-                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
-                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">POS + CRM</p>
-                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Sales &amp; Client Loyalty</p>
-                </div>
-                <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
-                    <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">100% Free</p>
-                    <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">No Setup Fees</p>
+            <div class="salon-marquee-wrap mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div class="salon-marquee-track">
+                    @for ($i = 0; $i < 2; $i++)
+                        <div class="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16" @if ($i === 1) aria-hidden="true" @endif>
+                            <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                                <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Multi-Branch</p>
+                                <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Centralized Salon Control</p>
+                            </div>
+                            <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                                <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">Real-Time</p>
+                                <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Walk-in Queue &amp; Chairs</p>
+                            </div>
+                            <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                                <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">POS + CRM</p>
+                                <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">Sales &amp; Client Loyalty</p>
+                            </div>
+                            <div class="border-l-2 pl-4" style="border-color: var(--salon-coral)">
+                                <p class="text-2xl font-bold tracking-tight sm:text-3xl" style="color: var(--salon-forest)">100% Free</p>
+                                <p class="mt-1 text-xs font-medium uppercase tracking-wider" style="color: var(--salon-muted)">No Setup Fees</p>
+                            </div>
+                        </div>
+                    @endfor
                 </div>
             </div>
         </section>
