@@ -29,10 +29,6 @@
             font-weight: 400;
         }
 
-        .salon-home .salon-site-header {
-            background: rgba(9, 26, 20, .58);
-        }
-
         .salon-hero {
             position: relative;
             aspect-ratio: 627 / 310;

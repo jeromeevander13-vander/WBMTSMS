@@ -7,28 +7,72 @@
         position: fixed;
         z-index: 100;
         inset: 0 0 auto;
-        border-bottom: 1px solid rgba(255,255,255,.12);
-        background: rgba(9,26,20,.96);
-        color: #fff8f3;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        background: rgba(13, 33, 26, .45);
+        color: #faf7f2;
         font-family: 'DM Sans', sans-serif;
-        backdrop-filter: blur(14px);
+        backdrop-filter: blur(8px);
+        transition: background .28s ease, border-color .28s ease, box-shadow .28s ease;
     }
 
-    .salon-site-link { color: rgba(255,248,243,.76); transition: color .18s ease; }
+    .salon-site-header.is-scrolled {
+        border-bottom-color: rgba(255, 255, 255, .14);
+        background: rgba(13, 33, 26, .92);
+        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .45);
+        backdrop-filter: blur(16px);
+    }
+
+    .salon-site-link {
+        position: relative;
+        color: rgba(250, 247, 242, .8);
+        transition: color .18s ease;
+    }
+    .salon-site-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 1.5px;
+        background: #e88d72;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .22s ease;
+    }
     .salon-site-link:hover,
-    .salon-site-link[aria-current="page"] { color: #ffb7a5; }
-    .salon-site-cta { background: #f5a18e; color: #281b18; transition: background .18s ease, transform .18s ease; }
-    .salon-site-cta:hover { background: #ffc0af; transform: translateY(-1px); }
+    .salon-site-link[aria-current="page"] { color: #ffc0af; }
+    .salon-site-link:hover::after,
+    .salon-site-link[aria-current="page"]::after { transform: scaleX(1); }
+
+    .salon-site-cta {
+        background: #e88d72;
+        color: #1b1311;
+        transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .salon-site-cta:hover {
+        background: #ffc0af;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px -8px rgba(232, 141, 114, .5);
+    }
     .salon-site-header a:focus-visible,
-    .salon-site-header button:focus-visible { outline: 3px solid #ffb7a5; outline-offset: 3px; }
+    .salon-site-header button:focus-visible { outline: 3px solid #e88d72; outline-offset: 3px; }
 
     @media (prefers-reduced-motion: reduce) {
-        .salon-site-link, .salon-site-cta { transition: none; }
+        .salon-site-header, .salon-site-link, .salon-site-link::after, .salon-site-cta { transition: none; }
     }
 </style>
 
-<header class="salon-site-header">
-    <div class="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
+<header
+    x-data="{ scrolled: false }"
+    x-init="scrolled = window.scrollY > 24"
+    @scroll.window="scrolled = window.scrollY > 24"
+    :class="{ 'is-scrolled': scrolled }"
+    class="salon-site-header"
+>
+    <div
+        class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 transition-all duration-300 sm:px-8 lg:px-10"
+        :class="scrolled ? 'min-h-[64px]' : 'min-h-[76px]'"
+    >
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 text-white" aria-label="Salonify home">
             <x-salon-mark />
             <span class="text-base font-semibold tracking-[.12em]">SALONIFY</span>
@@ -50,7 +94,7 @@
         </nav>
     </div>
 
-    <nav id="salon-site-mobile-menu" class="hidden border-t border-white/15 bg-[#091a14] px-5 py-3 lg:hidden" aria-label="Mobile navigation">
+    <nav id="salon-site-mobile-menu" class="hidden border-t border-white/15 bg-[#0d211a]/95 px-5 py-3 backdrop-blur-md lg:hidden" aria-label="Mobile navigation">
         <div class="mx-auto flex max-w-7xl flex-col gap-1">
             <a href="{{ route('home') }}" class="salon-site-link rounded-lg px-3 py-2.5 text-sm" @if ($active === 'home') aria-current="page" @endif>Home</a>
             <a href="{{ route('salonplace') }}" class="salon-site-link rounded-lg px-3 py-2.5 text-sm" @if ($active === 'salons') aria-current="page" @endif>Browse salons</a>
