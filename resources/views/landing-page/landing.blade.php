@@ -85,15 +85,10 @@
         .salon-home a:focus-visible,
         .salon-home button:focus-visible { outline: 3px solid var(--salon-coral); outline-offset: 3px; }
 
-        @keyframes salonFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
         @keyframes salonFadeUp {
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .salon-float { animation: salonFloat 6s ease-in-out infinite; }
         .salon-enter { animation: salonFadeUp .7s cubic-bezier(.16, 1, .3, 1) both; }
         .salon-enter-delay-1 { animation-delay: .1s; }
         .salon-enter-delay-2 { animation-delay: .2s; }
@@ -112,7 +107,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .salon-cta, .salon-outline, .salon-directory-link, .salon-card { transition: none; }
-            .salon-float, .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
+            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
         }
     </style>
 
@@ -128,7 +123,7 @@
 
             <x-salon-nav active="home" />
 
-            <div class="relative z-10 mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 pb-24 pt-28 sm:px-8 lg:min-h-[680px] lg:grid-cols-[1.08fr_.92fr] lg:px-10 lg:pb-28 lg:pt-32">
+            <div class="relative z-10 mx-auto flex min-h-[580px] max-w-7xl items-center px-5 pb-20 pt-24 sm:px-8 lg:min-h-[630px] lg:px-10">
                 <div class="max-w-xl">
                     <div class="salon-enter inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white/90 backdrop-blur-sm">
                         <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
@@ -155,64 +150,6 @@
                     <p class="salon-enter salon-enter-delay-3 mt-6 text-xs text-white/60">
                         Want to see the flow first? <a href="{{ route('how-it-works') }}" class="underline underline-offset-4 transition hover:text-white">See how Salonify works</a>
                     </p>
-                </div>
-
-                <!-- Floating SaaS Dashboard Preview -->
-                <div class="salon-enter salon-enter-delay-2 relative mx-auto w-full max-w-lg lg:mx-0 lg:ml-auto">
-                    <div class="pointer-events-none absolute -inset-6 rounded-full opacity-35 blur-3xl" style="background: radial-gradient(circle, rgba(232,141,114,.55), rgba(16,185,129,.2), transparent 70%);" aria-hidden="true"></div>
-
-                    <div class="salon-float relative rounded-3xl border border-white/15 bg-[#0d211a]/80 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                            <div class="flex items-center gap-2.5">
-                                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                                <span class="text-xs font-semibold tracking-wide text-white/90">Today’s Salon Overview</span>
-                            </div>
-                            <span class="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-white/75">Main Branch</span>
-                        </div>
-
-                        <div class="mt-4 grid grid-cols-3 gap-3">
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
-                                <p class="text-[10px] uppercase tracking-wider text-white/55">Bookings</p>
-                                <p class="mt-1 text-xl font-bold tabular-nums text-white">24</p>
-                                <p class="mt-0.5 text-[10px] text-emerald-300">+18% today</p>
-                            </div>
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
-                                <p class="text-[10px] uppercase tracking-wider text-white/55">In Queue</p>
-                                <p class="mt-1 text-xl font-bold tabular-nums text-white">5</p>
-                                <p class="mt-0.5 text-[10px]" style="color: var(--salon-peach)">~12m wait</p>
-                            </div>
-                            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
-                                <p class="text-[10px] uppercase tracking-wider text-white/55">POS Sales</p>
-                                <p class="mt-1 text-xl font-bold tabular-nums text-white">₱18.4k</p>
-                                <p class="mt-0.5 text-[10px] text-emerald-300">Live sync</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-4 space-y-2.5">
-                            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.04] px-3.5 py-2.5">
-                                <div>
-                                    <p class="text-xs font-medium text-white">Balayage &amp; Gloss</p>
-                                    <p class="text-[11px] text-white/55">Camille R. · Stylist Maya</p>
-                                </div>
-                                <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">In Chair</span>
-                            </div>
-                            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.04] px-3.5 py-2.5">
-                                <div>
-                                    <p class="text-xs font-medium text-white">Scalp Spa Ritual</p>
-                                    <p class="text-[11px] text-white/55">Marco D. · 2:30 PM</p>
-                                </div>
-                                <span class="rounded-full px-2.5 py-1 text-[10px] font-semibold" style="background: rgba(232,141,114,.18); color: var(--salon-peach)">Confirmed</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="absolute -bottom-4 -left-3 hidden items-center gap-2.5 rounded-2xl border border-white/15 bg-[#163329]/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:flex">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold" style="background: var(--salon-coral); color: #1b1311">✓</span>
-                        <div>
-                            <p class="text-[11px] font-semibold text-white">New online booking</p>
-                            <p class="text-[10px] text-white/60">Auto-assigned to Stylist Maya</p>
-                        </div>
-                    </div>
                 </div>
             </div>
 
