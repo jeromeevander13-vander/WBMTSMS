@@ -80,59 +80,59 @@
         </section>
 
         <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(290px,0.9fr)]">
-            <section class="rounded-xl border border-white/[0.08] bg-[#141922] p-4 sm:p-5" aria-labelledby="revenue-chart-heading">
+            <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="revenue-chart-heading">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <h3 id="revenue-chart-heading" class="text-sm font-semibold text-white">Revenue overview</h3>
-                        <p class="mt-1 text-xs text-slate-500">Daily sales for the last 7 days</p>
+                        <h3 id="revenue-chart-heading" class="salon-serif text-lg text-[#1f2421]">Revenue overview</h3>
+                        <p class="mt-0.5 text-xs text-[#5f6662]">Daily sales for the last 7 days</p>
                     </div>
-                    <a href="{{ route('tenant.reports') }}" class="text-xs font-medium text-cyan-300 transition hover:text-cyan-200">View reports <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('tenant.reports') }}" class="text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 transition hover:text-[#d9785c]">View reports <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <div class="mt-5 grid h-44 grid-cols-7 items-end gap-2 border-b border-l border-white/[0.07] px-2 pb-0 sm:gap-4" role="img" aria-label="Bar chart showing daily salon revenue for the last seven days">
+                <div class="mt-6 grid h-48 grid-cols-7 items-end gap-2 border-b border-l border-[#eae2da] px-2 pb-0 sm:gap-4" role="img" aria-label="Bar chart showing daily salon revenue for the last seven days">
                     @foreach ($weeklyRevenue as $day)
                         @php
                             $barHeight = $day['value'] > 0 ? max(8, ($day['value'] / $weeklyRevenueMax) * 100) : 3;
                         @endphp
                         <div class="flex h-full min-w-0 flex-col items-center justify-end gap-2">
                             <span class="sr-only">{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}</span>
-                            <div class="w-full max-w-10 rounded-t-md bg-gradient-to-t from-cyan-500/60 to-cyan-300 transition hover:from-cyan-400 hover:to-cyan-200" style="height: {{ $barHeight }}%" title="{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}"></div>
-                            <span class="pb-2 text-[10px] text-slate-500">{{ $day['label'] }}</span>
+                            <div class="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-[#e88d72] to-[#ffc0af] transition-all duration-200 hover:from-[#d9785c] hover:to-[#e88d72]" style="height: {{ $barHeight }}%" title="{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}"></div>
+                            <span class="pb-2 text-[10px] font-medium text-[#5f6662]">{{ $day['label'] }}</span>
                         </div>
                     @endforeach
                 </div>
-                <p class="mt-3 text-right text-[10px] text-slate-500">Amounts reflect recorded POS sales.</p>
+                <p class="mt-3 text-right text-[11px] text-[#5f6662]">Amounts reflect recorded POS sales.</p>
             </section>
 
-            <section class="rounded-xl border border-white/[0.08] bg-[#141922] p-4 sm:p-5" aria-labelledby="team-heading">
+            <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="team-heading">
                 <div class="flex items-center justify-between gap-3">
                     <div>
-                        <h3 id="team-heading" class="text-sm font-semibold text-white">Your salon team</h3>
-                        <p class="mt-1 text-xs text-slate-500">{{ $staffCount }} {{ Str::plural('staff member', $staffCount) }} registered</p>
+                        <h3 id="team-heading" class="salon-serif text-lg text-[#1f2421]">Your salon team</h3>
+                        <p class="mt-0.5 text-xs text-[#5f6662]">{{ $staffCount }} {{ Str::plural('staff member', $staffCount) }} registered</p>
                     </div>
                     @if ($isOwner)
-                        <a href="{{ route('tenant.staff') }}" class="rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white">Manage staff</a>
+                        <a href="{{ route('tenant.staff') }}" class="rounded-full border border-[#eae2da] bg-[#faf7f2] px-3 py-1.5 text-[11px] font-semibold text-[#1f2421] transition hover:border-[#e88d72]/60 hover:bg-white">Manage staff</a>
                     @endif
                 </div>
-                <div class="mt-4 divide-y divide-white/[0.06]">
+                <div class="mt-4 divide-y divide-[#eae2da]">
                     @forelse ($staffMembers->take(5) as $member)
                         <div class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
                             @if ($member->photo_path)
-                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="" class="h-9 w-9 rounded-full border border-white/10 object-cover">
+                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="" class="h-9 w-9 rounded-full border border-[#eae2da] object-cover">
                             @else
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400/30 to-cyan-400/20 text-xs font-semibold text-cyan-100">{{ strtoupper(substr($member->name, 0, 1)) }}</span>
+                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#0d211a] text-xs font-semibold text-[#ffc0af]">{{ strtoupper(substr($member->name, 0, 1)) }}</span>
                             @endif
                             <span class="min-w-0 flex-1">
-                                <span class="block truncate text-xs font-semibold text-slate-200">{{ $member->name }}</span>
-                                <span class="mt-0.5 block truncate text-[10px] text-slate-500">{{ $member->position ?: 'Stylist' }}</span>
+                                <span class="block truncate text-xs font-semibold text-[#1f2421]">{{ $member->name }}</span>
+                                <span class="mt-0.5 block truncate text-[11px] text-[#5f6662]">{{ $member->position ?: 'Stylist' }}</span>
                             </span>
-                            <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Team</span>
+                            <span class="flex items-center gap-1.5 text-[10px] font-medium text-[#5f6662]"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Team</span>
                         </div>
                     @empty
-                        <div class="rounded-lg border border-dashed border-white/10 px-4 py-8 text-center">
-                            <p class="text-xs font-medium text-slate-300">No staff profiles yet</p>
-                            <p class="mt-1 text-[11px] text-slate-500">Add your stylists to manage your salon team.</p>
+                        <div class="rounded-xl border border-dashed border-[#eae2da] bg-[#faf7f2] px-4 py-8 text-center">
+                            <p class="text-xs font-semibold text-[#1f2421]">No staff profiles yet</p>
+                            <p class="mt-1 text-[11px] text-[#5f6662]">Add your stylists to manage your salon team.</p>
                             @if ($isOwner)
-                                <a href="{{ route('tenant.staff') }}" class="mt-3 inline-flex rounded-lg bg-emerald-400 px-3 py-2 text-[11px] font-bold text-slate-950 hover:bg-emerald-300">Add staff</a>
+                                <a href="{{ route('tenant.staff') }}" class="salon-cta mt-3 inline-flex rounded-full px-4 py-2 text-[11px] font-bold">Add staff</a>
                             @endif
                         </div>
                     @endforelse
@@ -141,59 +141,59 @@
         </div>
 
         <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <section class="rounded-xl border border-white/[0.08] bg-[#141922] p-4 sm:p-5" aria-labelledby="appointments-heading">
-                <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+            <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="appointments-heading">
+                <div class="flex items-center justify-between gap-3 border-b border-[#eae2da] pb-3.5">
                     <div>
-                        <h3 id="appointments-heading" class="text-sm font-semibold text-white">Upcoming appointments</h3>
-                        <p class="mt-1 text-xs text-slate-500">Your next client bookings</p>
+                        <h3 id="appointments-heading" class="salon-serif text-lg text-[#1f2421]">Upcoming appointments</h3>
+                        <p class="mt-0.5 text-xs text-[#5f6662]">Your next client bookings</p>
                     </div>
-                    <a href="{{ route('tenant.online-bookings') }}" class="text-xs font-medium text-cyan-300 transition hover:text-cyan-200">All bookings <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('tenant.online-bookings') }}" class="text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 transition hover:text-[#d9785c]">All bookings <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <div class="mt-1 divide-y divide-white/[0.06]">
+                <div class="mt-1 divide-y divide-[#eae2da]">
                     @forelse ($upcomingAppointments as $appointment)
-                        <article class="flex items-center justify-between gap-3 py-3">
+                        <article class="flex items-center justify-between gap-3 py-3.5">
                             <div class="flex min-w-0 items-center gap-3">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-[10px] font-bold text-sky-200">{{ $appointment->appointment_date->format('d') }}</span>
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ffc0af]/30 text-xs font-bold text-[#0d211a]">{{ $appointment->appointment_date->format('d') }}</span>
                                 <span class="min-w-0">
-                                    <span class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-200">
+                                    <span class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1f2421]">
                                         {{ $appointment->client?->name ?? 'Online Client' }}
-                                        <span class="rounded-full px-1.5 py-0.5 text-[9px] font-semibold {{ $appointment->status === 'confirmed' ? 'bg-emerald-400/10 text-emerald-300' : ($appointment->status === 'pending' ? 'bg-amber-400/10 text-amber-300' : 'bg-slate-700 text-slate-300') }}">{{ ucfirst($appointment->status) }}</span>
+                                        <span class="rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $appointment->status === 'confirmed' ? 'bg-emerald-50 text-emerald-700' : ($appointment->status === 'pending' ? 'bg-[#ffc0af]/35 text-[#704653]' : 'bg-[#faf7f2] text-[#5f6662]') }}">{{ ucfirst($appointment->status) }}</span>
                                     </span>
-                                    <span class="mt-1 block truncate text-[10px] text-slate-500">{{ $appointment->service_name }} <span class="text-slate-600">&middot;</span> {{ $appointment->staff?->name ?? 'Any stylist' }}</span>
+                                    <span class="mt-1 block truncate text-[11px] text-[#5f6662]">{{ $appointment->service_name }} <span class="text-[#eae2da]">&middot;</span> {{ $appointment->staff?->name ?? 'Any stylist' }}</span>
                                 </span>
                             </div>
                             <div class="shrink-0 text-right">
-                                <p class="text-[11px] font-semibold text-slate-200">{{ date('g:i A', strtotime($appointment->appointment_time)) }}</p>
-                                <p class="mt-0.5 text-[10px] text-slate-500">{{ $appointment->appointment_date->format('M j') }}</p>
+                                <p class="text-xs font-semibold text-[#1f2421]">{{ date('g:i A', strtotime($appointment->appointment_time)) }}</p>
+                                <p class="mt-0.5 text-[10px] text-[#5f6662]">{{ $appointment->appointment_date->format('M j') }}</p>
                             </div>
                         </article>
                     @empty
-                        <p class="py-8 text-center text-xs text-slate-500">No upcoming appointments scheduled.</p>
+                        <p class="py-8 text-center text-xs text-[#5f6662]">No upcoming appointments scheduled.</p>
                     @endforelse
                 </div>
             </section>
 
-            <section class="rounded-xl border border-white/[0.08] bg-[#141922] p-4 sm:p-5" aria-labelledby="sales-heading">
-                <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+            <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="sales-heading">
+                <div class="flex items-center justify-between gap-3 border-b border-[#eae2da] pb-3.5">
                     <div>
-                        <h3 id="sales-heading" class="text-sm font-semibold text-white">Recent sales</h3>
-                        <p class="mt-1 text-xs text-slate-500">POS transactions recorded today</p>
+                        <h3 id="sales-heading" class="salon-serif text-lg text-[#1f2421]">Recent sales</h3>
+                        <p class="mt-0.5 text-xs text-[#5f6662]">POS transactions recorded today</p>
                     </div>
-                    <a href="{{ route('tenant.reports') }}" class="text-xs font-medium text-cyan-300 transition hover:text-cyan-200">Sales report <span aria-hidden="true">&rarr;</span></a>
+                    <a href="{{ route('tenant.reports') }}" class="text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 transition hover:text-[#d9785c]">Sales report <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <div class="mt-1 divide-y divide-white/[0.06]">
+                <div class="mt-1 divide-y divide-[#eae2da]">
                     @forelse ($recentSales as $sale)
-                        <div class="flex items-center justify-between gap-3 py-3">
+                        <div class="flex items-center justify-between gap-3 py-3.5">
                             <div class="min-w-0">
-                                <p class="text-xs font-semibold text-slate-200">Sale #{{ $sale->id }}</p>
-                                <p class="mt-1 truncate text-[10px] text-slate-500">{{ $sale->cashier?->name ?? 'Salon team' }} <span class="text-slate-600">&middot;</span> {{ $sale->created_at->format('g:i A') }}</p>
+                                <p class="text-xs font-semibold text-[#1f2421]">Sale #{{ $sale->id }}</p>
+                                <p class="mt-1 truncate text-[11px] text-[#5f6662]">{{ $sale->cashier?->name ?? 'Salon team' }} <span class="text-[#eae2da]">&middot;</span> {{ $sale->created_at->format('g:i A') }}</p>
                             </div>
-                            <p class="shrink-0 text-sm font-semibold text-emerald-300">&#8369;{{ number_format((float) $sale->total, 2) }}</p>
+                            <p class="shrink-0 text-sm font-bold text-[#0d211a]">&#8369;{{ number_format((float) $sale->total, 2) }}</p>
                         </div>
                     @empty
                         <div class="py-8 text-center">
-                            <p class="text-xs text-slate-400">No sales recorded today yet.</p>
-                            <a href="{{ route('tenant.pos') }}" class="mt-2 inline-flex text-[11px] font-semibold text-cyan-300 hover:text-cyan-200">Open POS <span class="ml-1" aria-hidden="true">&rarr;</span></a>
+                            <p class="text-xs text-[#5f6662]">No sales recorded today yet.</p>
+                            <a href="{{ route('tenant.pos') }}" class="mt-2 inline-flex text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 hover:text-[#d9785c]">Open POS <span class="ml-1" aria-hidden="true">&rarr;</span></a>
                         </div>
                     @endforelse
                 </div>
