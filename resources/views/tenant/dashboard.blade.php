@@ -4,22 +4,22 @@
         $weeklyRevenueMax = max((float) $weeklyRevenue->max('value'), 1);
     @endphp
 
-    <div class="space-y-5">
+    <div class="space-y-6">
         <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-                <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/[0.07] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                <div class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#0d211a]/15 bg-[#0d211a]/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.16em] text-[#0d211a]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
                     Salon operations live
                 </div>
-                <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Welcome back, {{ auth()->user()->name }}</h2>
-                <p class="mt-1 text-sm text-slate-400">Here is what is happening at {{ auth()->user()->salon_name ?? 'your salon' }} today.</p>
+                <h2 class="salon-serif text-2xl tracking-tight text-[#1f2421] sm:text-3xl">Welcome back, {{ auth()->user()->name }}</h2>
+                <p class="mt-1 text-sm text-[#5f6662]">Here is what is happening at {{ auth()->user()->salon_name ?? 'your salon' }} today.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-                <a href="{{ route('tenant.online-bookings') }}" class="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-slate-800/80 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-300/30 hover:bg-slate-800 hover:text-white">
-                    <svg class="h-4 w-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg>
+            <div class="flex flex-wrap gap-2.5">
+                <a href="{{ route('tenant.online-bookings') }}" class="inline-flex items-center gap-2 rounded-full border border-[#eae2da] bg-white px-4 py-2.5 text-xs font-semibold text-[#1f2421] transition hover:border-[#e88d72]/60 hover:bg-[#faf7f2]">
+                    <svg class="h-4 w-4 text-[#d9785c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg>
                     View bookings
                 </a>
-                <a href="{{ route('tenant.pos') }}" class="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-3.5 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
+                <a href="{{ route('tenant.pos') }}" class="salon-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 3h12a2 2 0 0 1 2 2v14H4V5a2 2 0 0 1 2-2Zm2 4h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg>
                     Open POS
                 </a>
@@ -27,55 +27,55 @@
         </section>
 
         @if (($pendingAppointmentsCount ?? 0) > 0)
-            <section class="flex flex-col justify-between gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.07] p-4 sm:flex-row sm:items-center">
+            <section class="flex flex-col justify-between gap-3 rounded-2xl border border-[#e88d72]/45 bg-[#ffc0af]/20 p-4 sm:flex-row sm:items-center">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-300/10 text-amber-300">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#d9785c] shadow-xs">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                     </span>
                     <div>
-                        <p class="text-sm font-semibold text-amber-100">{{ $pendingAppointmentsCount }} booking {{ Str::plural('request', $pendingAppointmentsCount) }} awaiting confirmation</p>
-                        <p class="mt-0.5 text-xs text-amber-200/60">Review the requests and confirm your upcoming schedule.</p>
+                        <p class="text-sm font-semibold text-[#1f2421]">{{ $pendingAppointmentsCount }} booking {{ Str::plural('request', $pendingAppointmentsCount) }} awaiting confirmation</p>
+                        <p class="mt-0.5 text-xs text-[#5f6662]">Review the requests and confirm your upcoming schedule.</p>
                     </div>
                 </div>
-                <a href="{{ route('tenant.online-bookings') }}" class="shrink-0 rounded-lg bg-amber-300 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-200">Review bookings <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ route('tenant.online-bookings') }}" class="shrink-0 rounded-full bg-[#0d211a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#163329]">Review bookings <span aria-hidden="true">&rarr;</span></a>
             </section>
         @endif
 
-        <section aria-label="Today's salon performance" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <article class="rounded-xl border border-white/[0.08] bg-[#141922] p-4">
+        <section aria-label="Today's salon performance" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="salon-card rounded-2xl p-5">
                 <div class="flex items-center justify-between">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Today's revenue</p>
-                    <span class="rounded-md bg-emerald-400/10 p-1.5 text-emerald-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8c1.1 0 2.08.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.08-.4-2.6-1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5f6662]">Today's revenue</p>
+                    <span class="rounded-xl bg-[#0d211a]/5 p-2 text-[#0d211a]"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8c1.1 0 2.08.4 2.6 1M12 8V7m0 1v8m0 0v1m0-1c-1.1 0-2.08-.4-2.6-1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
                 </div>
-                <p class="mt-4 text-2xl font-semibold tracking-tight text-white">&#8369;{{ number_format((float) $todayRevenue, 2) }}</p>
-                <p class="mt-1 text-[11px] text-slate-500">{{ ($todaySalesCount ?? 0) > 0 ? $todaySalesCount . ' transactions today' : 'No sales recorded today' }}</p>
+                <p class="salon-serif mt-4 text-3xl tracking-tight text-[#1f2421]">&#8369;{{ number_format((float) $todayRevenue, 2) }}</p>
+                <p class="mt-1 text-xs text-[#5f6662]">{{ ($todaySalesCount ?? 0) > 0 ? $todaySalesCount . ' transactions today' : 'No sales recorded today' }}</p>
             </article>
 
-            <article class="rounded-xl border border-white/[0.08] bg-[#141922] p-4">
+            <article class="salon-card rounded-2xl p-5">
                 <div class="flex items-center justify-between">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Appointments today</p>
-                    <span class="rounded-md bg-sky-400/10 p-1.5 text-sky-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5f6662]">Appointments today</p>
+                    <span class="rounded-xl bg-[#ffc0af]/30 p-2 text-[#d9785c]"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg></span>
                 </div>
-                <p class="mt-4 text-2xl font-semibold tracking-tight text-white">{{ $todayAppointmentsCount }}</p>
-                <p class="mt-1 text-[11px] text-slate-500">{{ $waitingQueueCount }} {{ Str::plural('client', $waitingQueueCount) }} currently in queue</p>
+                <p class="salon-serif mt-4 text-3xl tracking-tight text-[#1f2421]">{{ $todayAppointmentsCount }}</p>
+                <p class="mt-1 text-xs text-[#5f6662]">{{ $waitingQueueCount }} {{ Str::plural('client', $waitingQueueCount) }} currently in queue</p>
             </article>
 
-            <article class="rounded-xl border border-white/[0.08] bg-[#141922] p-4">
+            <article class="salon-card rounded-2xl p-5">
                 <div class="flex items-center justify-between">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Completed services</p>
-                    <span class="rounded-md bg-teal-400/10 p-1.5 text-teal-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 12 2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5f6662]">Completed services</p>
+                    <span class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 12 2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
                 </div>
-                <p class="mt-4 text-2xl font-semibold tracking-tight text-white">{{ $completedServicesCount }}</p>
-                <p class="mt-1 text-[11px] text-slate-500">Clients served today</p>
+                <p class="salon-serif mt-4 text-3xl tracking-tight text-[#1f2421]">{{ $completedServicesCount }}</p>
+                <p class="mt-1 text-xs text-[#5f6662]">Clients served today</p>
             </article>
 
-            <article class="rounded-xl border border-white/[0.08] bg-[#141922] p-4">
+            <article class="salon-card rounded-2xl p-5">
                 <div class="flex items-center justify-between">
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Salon team</p>
-                    <span class="rounded-md bg-indigo-400/10 p-1.5 text-indigo-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-3v6m3-3h-6"/></svg></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5f6662]">Salon team</p>
+                    <span class="rounded-xl bg-[#704653]/10 p-2 text-[#704653]"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-3v6m3-3h-6"/></svg></span>
                 </div>
-                <p class="mt-4 text-2xl font-semibold tracking-tight text-white">{{ $staffCount }}</p>
-                <p class="mt-1 text-[11px] text-slate-500">{{ $servicesCount }} services in your menu</p>
+                <p class="salon-serif mt-4 text-3xl tracking-tight text-[#1f2421]">{{ $staffCount }}</p>
+                <p class="mt-1 text-xs text-[#5f6662]">{{ $servicesCount }} services in your menu</p>
             </article>
         </section>
 
