@@ -66,14 +66,22 @@
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes salonBarGrow {
+            from { transform: scaleY(0); opacity: .4; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
         .salon-enter { animation: salonFadeUp .55s cubic-bezier(.16, 1, .3, 1) both; }
         .salon-enter-delay-1 { animation-delay: .06s; }
         .salon-enter-delay-2 { animation-delay: .12s; }
         .salon-enter-delay-3 { animation-delay: .18s; }
+        .salon-bar-grow {
+            transform-origin: bottom;
+            animation: salonBarGrow .65s cubic-bezier(.16, 1, .3, 1) both;
+        }
 
         @media (prefers-reduced-motion: reduce) {
             .salon-cta, .salon-card { transition: none; }
-            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
+            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3, .salon-bar-grow { animation: none; }
         }
     </style>
 </head>

@@ -5,7 +5,7 @@
     @endphp
 
     <div class="space-y-6">
-        <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end salon-enter">
             <div>
                 <div class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#0d211a]/15 bg-[#0d211a]/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.16em] text-[#0d211a]">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
@@ -41,7 +41,7 @@
             </section>
         @endif
 
-        <section aria-label="Today's salon performance" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="Today's salon performance" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 salon-enter salon-enter-delay-1">
             <article class="salon-card rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5f6662]">Today's revenue</p>
@@ -79,7 +79,7 @@
             </article>
         </section>
 
-        <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(290px,0.9fr)]">
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(290px,0.9fr)] salon-enter salon-enter-delay-2">
             <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="revenue-chart-heading">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -95,7 +95,7 @@
                         @endphp
                         <div class="flex h-full min-w-0 flex-col items-center justify-end gap-2">
                             <span class="sr-only">{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}</span>
-                            <div class="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-[#e88d72] to-[#ffc0af] transition-all duration-200 hover:from-[#d9785c] hover:to-[#e88d72]" style="height: {{ $barHeight }}%" title="{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}"></div>
+                            <div class="salon-bar-grow w-full max-w-10 rounded-t-lg bg-gradient-to-t from-[#e88d72] to-[#ffc0af] transition-all duration-200 hover:from-[#d9785c] hover:to-[#e88d72]" style="height: {{ $barHeight }}%; animation-delay: {{ $loop->index * 45 }}ms;" title="{{ $day['label'] }}: &#8369;{{ number_format($day['value'], 2) }}"></div>
                             <span class="pb-2 text-[10px] font-medium text-[#5f6662]">{{ $day['label'] }}</span>
                         </div>
                     @endforeach
@@ -140,7 +140,7 @@
             </section>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-2 salon-enter salon-enter-delay-3">
             <section class="salon-card rounded-2xl p-5 sm:p-6" aria-labelledby="appointments-heading">
                 <div class="flex items-center justify-between gap-3 border-b border-[#eae2da] pb-3.5">
                     <div>
