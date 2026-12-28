@@ -1,141 +1,174 @@
 @props(['title' => 'Platform overview'])
 
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }} · Salonify Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{{ $title }} · Salonify Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
-        *, *::before, *::after { font-family: 'Inter', system-ui, sans-serif; }
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.14); }
+        :root {
+            --salon-peach: #ffc0af;
+            --salon-coral: #e88d72;
+            --salon-coral-hover: #d9785c;
+            --salon-forest: #0d211a;
+            --salon-forest-soft: #163329;
+            --salon-ivory: #faf7f2;
+            --salon-surface: #ffffff;
+            --salon-plum: #704653;
+            --salon-ink: #1f2421;
+            --salon-muted: #5f6662;
+            --salon-line: #eae2da;
+        }
+
+        [x-cloak] { display: none !important; }
+
+        .salon-workspace {
+            min-height: 100vh;
+            background: var(--salon-ivory);
+            color: var(--salon-ink);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .salon-workspace .salon-serif {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-weight: 400;
+        }
+
+        .salon-cta {
+            background: var(--salon-coral);
+            color: #1b1311;
+            transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+        }
+        .salon-cta:hover {
+            background: var(--salon-peach);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -8px rgba(232, 141, 114, .45);
+        }
+
+        .salon-card {
+            border: 1px solid var(--salon-line);
+            background: var(--salon-surface);
+            transition: transform .28s cubic-bezier(.16, 1, .3, 1), box-shadow .28s cubic-bezier(.16, 1, .3, 1), border-color .2s ease;
+        }
+        .salon-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(232, 141, 114, .55);
+            box-shadow: 0 18px 36px -16px rgba(13, 33, 26, .12);
+        }
+
+        @keyframes salonFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .salon-enter { animation: salonFadeUp .55s cubic-bezier(.16, 1, .3, 1) both; }
+        .salon-enter-delay-1 { animation-delay: .06s; }
+        .salon-enter-delay-2 { animation-delay: .12s; }
+        .salon-enter-delay-3 { animation-delay: .18s; }
+
+        .salon-workspace :focus-visible { outline: 2px solid #e88d72; outline-offset: 2px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .salon-cta, .salon-card { transition: none; }
+            .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
+        }
     </style>
 </head>
-<body class="h-full bg-slate-950 text-slate-100 antialiased">
+<body class="salon-workspace antialiased selection:bg-[#ffc0af] selection:text-[#0d211a]">
+    @php
+        $user = auth()->user();
+        $initials = collect(explode(' ', trim($user?->name ?? 'S')))
+            ->filter()
+            ->take(2)
+            ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
+            ->implode('');
+    @endphp
 
-    <div class="flex h-full">
+    <div class="min-h-screen md:flex">
+        <!-- Deep Forest Sidebar -->
+        <aside class="hidden w-64 shrink-0 flex-col border-r border-white/10 bg-[#0d211a] px-4 py-5 text-[#faf7f2] md:fixed md:inset-y-0 md:flex">
+            <a href="{{ route('super-admin.dashboard') }}" class="mb-7 flex items-center gap-3 px-2 group">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e88d72] text-lg font-bold text-[#1b1311] shadow-lg shadow-[#e88d72]/20 transition-transform duration-200 group-hover:scale-105">
+                    S
+                </span>
+                <span class="min-w-0">
+                    <span class="block truncate text-sm font-bold text-white">Salonify</span>
+                    <span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ffc0af]/80">Super Administrator</span>
+                </span>
+            </a>
 
-        {{-- ── SIDEBAR (fixed, desktop only) ────────────────────────── --}}
-        <aside class="hidden md:flex w-[220px] lg:w-[240px] shrink-0 flex-col
-                       fixed inset-y-0 left-0 z-30
-                       bg-slate-900 border-r border-slate-800">
-
-            {{-- Brand --}}
-            <div class="px-6 pt-7 pb-6 border-b border-slate-800">
-                <p class="text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-400/80">Platform control</p>
-                <h1 class="mt-2 text-[15px] font-bold tracking-tight text-white">Salonify</h1>
-                <p class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-500">Super Administrator</p>
-            </div>
-
-            {{-- Navigation --}}
-            <nav aria-label="Super admin navigation" class="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
-                @php
-                    $navItems = [
-                        [
-                            'route' => 'super-admin.dashboard',
-                            'label' => 'Overview',
-                            'path'  => 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
-                        ],
-                        [
-                            'route' => 'super-admin.approvals',
-                            'label' => 'Salon approvals',
-                            'path'  => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-                        ],
-                        [
-                            'route' => 'super-admin.analytics',
-                            'label' => 'Platform analytics',
-                            'path'  => 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-                        ],
-                    ];
-                @endphp
-
-                @foreach ($navItems as $item)
-                    @php $active = request()->routeIs($item['route']); @endphp
-                    <a href="{{ route($item['route']) }}"
-                       class="group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150
-                              {{ $active ? 'bg-cyan-500/10 text-cyan-300' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200' }}">
-                        {{-- Active left-edge accent --}}
-                        @if ($active)
-                            <span class="absolute left-0 inset-y-1.5 w-0.5 rounded-r-full bg-cyan-400"></span>
-                        @endif
-                        <svg class="h-4 w-4 shrink-0 {{ $active ? 'text-cyan-400' : 'text-slate-500 group-hover:text-slate-300' }} transition-colors"
-                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['path'] }}"/>
-                        </svg>
-                        {{ $item['label'] }}
-                    </a>
-                @endforeach
+            <nav aria-label="Super admin navigation" class="flex-1 space-y-5 overflow-y-auto">
+                <div>
+                    <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#faf7f2]/45">Platform</p>
+                    <div class="space-y-1">
+                        <a href="{{ route('super-admin.dashboard') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 {{ request()->routeIs('super-admin.dashboard') ? 'bg-[#163329] text-white ring-1 ring-[#e88d72]/35 shadow-sm' : 'text-[#faf7f2]/70 hover:bg-[#163329]/70 hover:text-white' }}">
+                            <svg class="h-4 w-4 {{ request()->routeIs('super-admin.dashboard') ? 'text-[#e88d72]' : 'text-[#ffc0af]/80' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg>
+                            <span>Overview</span>
+                        </a>
+                        <a href="{{ route('super-admin.approvals') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 {{ request()->routeIs('super-admin.approvals') ? 'bg-[#163329] text-white ring-1 ring-[#e88d72]/35 shadow-sm' : 'text-[#faf7f2]/70 hover:bg-[#163329]/70 hover:text-white' }}">
+                            <svg class="h-4 w-4 {{ request()->routeIs('super-admin.approvals') ? 'text-[#e88d72]' : 'text-[#ffc0af]/80' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Salon approvals</span>
+                        </a>
+                        <a href="{{ route('super-admin.analytics') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 {{ request()->routeIs('super-admin.analytics') ? 'bg-[#163329] text-white ring-1 ring-[#e88d72]/35 shadow-sm' : 'text-[#faf7f2]/70 hover:bg-[#163329]/70 hover:text-white' }}">
+                            <svg class="h-4 w-4 {{ request()->routeIs('super-admin.analytics') ? 'text-[#e88d72]' : 'text-[#ffc0af]/80' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            <span>Platform analytics</span>
+                        </a>
+                    </div>
+                </div>
             </nav>
 
-            {{-- User footer --}}
-            <div class="px-3 py-4 border-t border-slate-800">
-                <p class="px-3 mb-2 text-[11px] text-slate-500 truncate">{{ auth()->user()?->email }}</p>
+            <div class="mt-5 border-t border-white/10 pt-4">
+                <div class="mb-3 flex items-center gap-3 px-2">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#163329] text-xs font-bold text-[#ffc0af] ring-1 ring-white/10">{{ $initials }}</span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block truncate text-xs font-semibold text-white">{{ $user?->name }}</span>
+                        <span class="block text-[10px] text-[#faf7f2]/55">Super admin</span>
+                    </span>
+                    <span class="h-2 w-2 rounded-full bg-emerald-400" aria-label="Signed in"></span>
+                </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit"
-                            class="group flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5
-                                   text-[13px] font-medium text-slate-400
-                                   hover:bg-red-500/10 hover:text-red-400 transition-colors duration-150">
-                        <svg class="h-4 w-4 shrink-0 text-slate-500 group-hover:text-red-400 transition-colors"
-                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                        </svg>
+                    <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-[#faf7f2]/70 transition hover:bg-white/10 hover:text-[#ffc0af]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"/></svg>
                         Sign out
                     </button>
                 </form>
             </div>
         </aside>
 
-        {{-- ── MAIN CONTENT AREA ─────────────────────────────────────── --}}
-        <div class="flex flex-col flex-1 min-w-0 md:ml-[220px] lg:ml-[240px]">
+        <!-- Main Ivory Canvas -->
+        <main class="min-w-0 flex-1 md:ml-64">
+            <header class="sticky top-0 z-30 border-b border-[#eae2da] bg-white/90 px-5 py-4 backdrop-blur-md sm:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="hidden h-8 w-1 rounded-full bg-[#e88d72] sm:block"></span>
+                        <div>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5f6662]">{{ now()->format('l, F j, Y') }}</p>
+                            <h1 class="salon-serif mt-0.5 text-xl tracking-tight text-[#1f2421]">{{ $title }}</h1>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="hidden text-xs font-medium text-[#5f6662] sm:inline">Salonify Platform</span>
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#eae2da] bg-[#faf7f2] text-xs font-bold text-[#0d211a]">{{ $initials }}</span>
+                    </div>
+                </div>
 
-            {{-- Mobile top bar --}}
-            <nav aria-label="Mobile navigation"
-                 class="md:hidden flex items-center justify-between gap-4
-                         px-5 py-4 border-b border-slate-800 bg-slate-900">
-                <span class="text-sm font-bold tracking-tight text-white">Salonify</span>
-                <div class="flex items-center gap-4 text-[12px] font-medium">
-                    <a href="{{ route('super-admin.dashboard') }}"  class="{{ request()->routeIs('super-admin.dashboard')  ? 'text-cyan-300' : 'text-slate-400' }}">Overview</a>
-                    <a href="{{ route('super-admin.approvals') }}"  class="{{ request()->routeIs('super-admin.approvals')  ? 'text-cyan-300' : 'text-slate-400' }}">Approvals</a>
-                    <a href="{{ route('super-admin.analytics') }}"  class="{{ request()->routeIs('super-admin.analytics')  ? 'text-cyan-300' : 'text-slate-400' }}">Analytics</a>
-                    <form method="POST" action="{{ route('logout') }}">@csrf
-                        <button type="submit" class="text-red-400">Sign out</button>
-                    </form>
-                </div>
-            </nav>
-
-            {{-- Page top-bar header --}}
-            <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3
-                           px-6 lg:px-8 py-6 border-b border-slate-800 bg-slate-900/60 backdrop-blur-sm">
-                <div>
-                    <p class="text-[10px] font-semibold uppercase tracking-[.22em] text-cyan-400/80">Super Admin</p>
-                    <h2 class="mt-1.5 text-xl font-semibold tracking-tight text-white">{{ $title }}</h2>
-                </div>
-                {{-- Live status pill --}}
-                <div class="flex items-center gap-2 self-start sm:self-center
-                            rounded-full border border-slate-700 bg-slate-800/60 px-3.5 py-1.5">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-                    </span>
-                    <span class="text-[11px] font-medium text-slate-400">Platform online</span>
-                </div>
+                <nav aria-label="Mobile super admin navigation" class="mt-4 flex gap-1.5 overflow-x-auto border-t border-[#eae2da] pt-3 md:hidden">
+                    <a href="{{ route('super-admin.dashboard') }}" class="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ request()->routeIs('super-admin.dashboard') ? 'bg-[#0d211a] text-white' : 'bg-[#faf7f2] text-[#5f6662] hover:text-[#1f2421]' }}">Overview</a>
+                    <a href="{{ route('super-admin.approvals') }}" class="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ request()->routeIs('super-admin.approvals') ? 'bg-[#0d211a] text-white' : 'bg-[#faf7f2] text-[#5f6662] hover:text-[#1f2421]' }}">Approvals</a>
+                    <a href="{{ route('super-admin.analytics') }}" class="whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ request()->routeIs('super-admin.analytics') ? 'bg-[#0d211a] text-white' : 'bg-[#faf7f2] text-[#5f6662] hover:text-[#1f2421]' }}">Analytics</a>
+                </nav>
             </header>
 
-            {{-- Slot --}}
-            <main class="flex-1 px-6 lg:px-8 py-8 overflow-y-auto">
+            <div class="p-5 sm:p-7 lg:p-8">
                 {{ $slot }}
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
-
 </body>
-</html>
+</html>
