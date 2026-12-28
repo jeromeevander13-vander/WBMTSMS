@@ -71,6 +71,8 @@
         .salon-enter-delay-2 { animation-delay: .12s; }
         .salon-enter-delay-3 { animation-delay: .18s; }
 
+        .salon-workspace :focus-visible { outline: 2px solid #e88d72; outline-offset: 2px; }
+
         @media (prefers-reduced-motion: reduce) {
             .salon-cta, .salon-card { transition: none; }
             .salon-enter, .salon-enter-delay-1, .salon-enter-delay-2, .salon-enter-delay-3 { animation: none; }
