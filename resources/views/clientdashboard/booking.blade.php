@@ -8,7 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
+        [x-cloak] { display: none !important; }
         :root {
             --salon-peach: #ffc0af;
             --salon-coral: #e88d72;
@@ -99,7 +101,7 @@
             </div>
         </section>
 
-        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_0.8fr] salon-enter salon-enter-delay-1">
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_0.8fr] salon-enter salon-enter-delay-1" x-data="{ selectedService: '{{ old('service_id') }}', loading: false }">
             <section>
                 <div class="mb-5">
                     <p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e88d72]">The menu</p>
@@ -107,7 +109,10 @@
                 </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     @forelse ($services as $service)
-                        <article class="salon-card group rounded-2xl p-5">
+                        <article
+                            class="salon-card group rounded-2xl p-5"
+                            :class="selectedService == '{{ $service->id }}' ? 'border-[#e88d72] ring-2 ring-[#e88d72]/30 bg-[#ffc0af]/10' : ''"
+                        >
                             @if ($service->image_path)
                                 <img src="{{ asset('storage/' . $service->image_path) }}" alt="{{ $service->name }}" class="mb-4 aspect-[16/9] w-full rounded-xl border border-[#eae2da] object-cover">
                             @endif
@@ -118,7 +123,12 @@
                                 </div>
                                 <span class="shrink-0 font-bold text-[#0d211a]">₱{{ number_format((float) $service->price, 2) }}</span>
                             </div>
-                            <button type="button" onclick="document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' }); document.getElementById('service').value = '{{ $service->id }}';" class="mt-5 text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 transition hover:text-[#d9785c]">Select service &rarr;</button>
+                            <button
+                                type="button"
+                                @click="selectedService = '{{ $service->id }}'; document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });"
+                                class="mt-5 text-xs font-semibold text-[#0d211a] underline decoration-[#e88d72] decoration-2 underline-offset-4 transition hover:text-[#d9785c]"
+                                x-text="selectedService == '{{ $service->id }}' ? 'Selected ✓' : 'Select service →'"
+                            >Select service &rarr;</button>
                         </article>
                     @empty
                         <div class="rounded-2xl border border-dashed border-[#eae2da] bg-white p-8 text-center sm:col-span-2">
@@ -135,14 +145,14 @@
                 @if (session('success'))
                     <p class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{{ session('success') }}</p>
                 @endif
-                <form method="POST" action="{{ route('client.booking.store', $salon) }}" class="mt-5 space-y-4">
+                <form method="POST" action="{{ route('client.booking.store', $salon) }}" class="mt-5 space-y-4" @submit="loading = true">
                     @csrf
                     @if ($branch)
                         <input type="hidden" name="branch_id" value="{{ $branch->id }}">
                     @endif
                     <div>
                         <label for="service" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[.14em] text-[#5f6662]">Service</label>
-                        <select id="service" name="service_id" required class="salon-input">
+                        <select id="service" name="service_id" required x-model="selectedService" class="salon-input">
                             <option value="">Choose a service</option>
                             @foreach ($services as $service)
                                 <option value="{{ $service->id }}">{{ $service->name }}</option>
@@ -172,7 +182,10 @@
                             <option value="17:00">5:00 PM</option>
                         </select>
                     </div>
-                    <button type="submit" class="salon-cta w-full rounded-full py-3.5 text-sm font-bold">Request booking</button>
+                    <button type="submit" :disabled="loading" class="salon-cta flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold disabled:opacity-70">
+                        <svg x-cloak x-show="loading" class="h-4 w-4 animate-spin text-[#1b1311]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>
+                        <span x-text="loading ? 'Requesting booking...' : 'Request booking'">Request booking</span>
+                    </button>
                     @error('service_id') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
                     @error('staff_id') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
                     @error('appointment_date') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
