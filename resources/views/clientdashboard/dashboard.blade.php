@@ -65,7 +65,7 @@
         }
     </style>
 </head>
-<body class="salon-client antialiased selection:bg-[#ffc0af] selection:text-[#0d211a]" x-data="{ profileOpen: false }">
+<body class="salon-client antialiased selection:bg-[#ffc0af] selection:text-[#0d211a]" x-data="{ profileOpen: false, bookingTab: 'all' }">
     <nav class="sticky top-0 z-40 border-b border-white/10 bg-[#0d211a]/95 text-[#faf7f2] backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
             <a href="{{ route('client.dashboard') }}" class="flex items-center" aria-label="Salonify home">
@@ -143,8 +143,13 @@
                 </div>
                 <span class="text-xs font-semibold text-[#5f6662]">{{ $pendingBookings->count() + $upcomingBookings->count() }} total upcoming</span>
             </div>
+            <div class="mb-4 flex gap-2" role="tablist">
+                <button type="button" @click="bookingTab = 'all'" :class="bookingTab === 'all' ? 'bg-[#0d211a] text-white' : 'bg-white text-[#5f6662]'" class="rounded-full px-4 py-2 text-xs font-semibold transition">All</button>
+                <button type="button" @click="bookingTab = 'pending'" :class="bookingTab === 'pending' ? 'bg-[#0d211a] text-white' : 'bg-white text-[#5f6662]'" class="rounded-full px-4 py-2 text-xs font-semibold transition">Pending</button>
+                <button type="button" @click="bookingTab = 'confirmed'" :class="bookingTab === 'confirmed' ? 'bg-[#0d211a] text-white' : 'bg-white text-[#5f6662]'" class="rounded-full px-4 py-2 text-xs font-semibold transition">Confirmed</button>
+            </div>
             <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div class="salon-card rounded-2xl p-5 sm:p-6">
+                <div x-show="bookingTab === 'all' || bookingTab === 'pending'" x-transition class="salon-card rounded-2xl p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3">
                         <h3 class="salon-serif text-lg text-[#1f2421]">Pending requests</h3>
                         <span class="rounded-full bg-[#ffc0af]/35 px-2.5 py-1 text-xs font-semibold text-[#704653]">{{ $pendingBookings->count() }}</span>
@@ -167,7 +172,7 @@
                     </div>
                 </div>
 
-                <div class="salon-card rounded-2xl p-5 sm:p-6">
+                <div x-show="bookingTab === 'all' || bookingTab === 'confirmed'" x-transition class="salon-card rounded-2xl p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3">
                         <h3 class="salon-serif text-lg text-[#1f2421]">Confirmed upcoming</h3>
                         <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">{{ $upcomingBookings->count() }}</span>
@@ -214,7 +219,7 @@
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 @forelse ($salons as $salon)
-                    <article class="salon-card group flex flex-col rounded-2xl p-6">
+                    <article class="salon-card group flex flex-col rounded-2xl p-6 salon-enter" style="animation-delay: {{ ($loop->index * 0.06) + 0.18 }}s">
                         <div class="flex items-start justify-between gap-3">
                             <h3 class="salon-serif text-xl tracking-tight text-[#1f2421]">{{ $salon->salon_name }}</h3>
                             <span class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Available</span>
@@ -232,7 +237,7 @@
                     </div>
                 @endforelse
                 @foreach ($branches as $branch)
-                    <article class="salon-card group flex flex-col rounded-2xl p-6">
+                    <article class="salon-card group flex flex-col rounded-2xl p-6 salon-enter" style="animation-delay: {{ ($loop->index * 0.06) + 0.18 }}s">
                         <div class="flex items-start justify-between gap-3">
                             <div>
                                 <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e88d72]">Branch location</p>
