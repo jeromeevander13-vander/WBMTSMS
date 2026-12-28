@@ -23,7 +23,7 @@
             --salon-muted: #5f6662;
             --salon-line: #eae2da;
         }
-        [x-cloak] { display: none !important; }
+         .salon-client :focus-visible { outline: 2px solid #e88d72; outline-offset: 2px; }
         .salon-client {
             min-height: 100vh;
             background: var(--salon-ivory);
